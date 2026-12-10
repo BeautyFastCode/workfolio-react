@@ -1,6 +1,7 @@
 import { Col, Row } from 'react-bootstrap';
 import type { PublicTechnologyGroup } from '../../../api/models';
 import { Icon } from '../../../shared/components/Icon';
+import './TechnologyGroup.css';
 
 type TechnologyGroupProps = {
   group: PublicTechnologyGroup;

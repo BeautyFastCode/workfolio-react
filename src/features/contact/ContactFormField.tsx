@@ -3,6 +3,7 @@ import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import type { Locale } from '../../shared/lib/locale';
 import type { ContactField } from './contact-validation';
+import './ContactFormField.css';
 
 type ContactFormFieldProps = {
   field: ContactField;

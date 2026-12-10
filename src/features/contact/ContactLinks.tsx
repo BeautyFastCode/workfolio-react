@@ -4,6 +4,7 @@ import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlace
 import { Icon } from '../../shared/components/Icon';
 import { readQuery } from '../../shared/lib/api-response';
 import type { Locale } from '../../shared/lib/locale';
+import './ContactLinks.css';
 
 type ContactLinksProps = {
   locale: Locale;

@@ -2,6 +2,7 @@ import { Dropdown } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { Locale } from '../../shared/lib/locale';
+import './LanguageSwitcher.css';
 
 type LanguageSwitcherProps = {
   locale: Locale;

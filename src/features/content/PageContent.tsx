@@ -6,6 +6,7 @@ import { Tasks } from '../portfolio/tasks/Tasks';
 import { Technologies } from '../portfolio/technologies/Technologies';
 import type { Locale } from '../../shared/lib/locale';
 import type { Theme } from '../../shared/lib/theme';
+import './PageContent.css';
 
 type PageContentProps = {
   page: PublishedPageResource;

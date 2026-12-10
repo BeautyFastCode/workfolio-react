@@ -1,19 +1,7 @@
 @import './shared/styles/fonts.css';
 @import './shared/styles/variables.css';
 @import './shared/styles/app.css';
-@import './shared/styles/theme_switcher.css';
-@import './shared/styles/locale_switcher.css';
 @import './shared/styles/buttons.css';
-@import './shared/styles/navbar.css';
-@import './shared/styles/header.css';
-@import './shared/styles/image_placeholder.css';
-@import './shared/styles/article.css';
-@import './shared/styles/technologies.css';
-@import './shared/styles/statistics.css';
-@import './shared/styles/contact_cta.css';
-@import './shared/styles/contact_data.css';
-@import './shared/styles/contact_form.css';
-@import './shared/styles/footer.css';
 
 main {
   scroll-margin-top: var(--navigation-height, 100px);
@@ -23,21 +11,4 @@ main {
   html {
     scroll-behavior: auto;
   }
-}
-
-.logo {
-  display: block;
-  width: 100px;
-  height: 100px;
-  mask-size: contain;
-  background-color: var(--accent-color);
-}
-
-.locale-switcher .dropdown-toggle::after {
-  display: none;
-}
-
-.locale-switcher .dropdown-item.active {
-  background-color: var(--accent-color);
-  color: var(--bg-primary);
 }

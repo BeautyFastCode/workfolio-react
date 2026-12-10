@@ -1,8 +1,10 @@
-.locale-switcher {
+.go-top {
   position: fixed;
-  top: 12.5rem;
+  bottom: 2.8rem;
   right: 1.25rem;
   z-index: 1050;
+
+  overflow: hidden;
 
   button {
     background-color: var(--bg-primary);
@@ -14,29 +16,22 @@
     align-items: center;
     justify-content: center;
     box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
 
     &:hover {
       background-color: var(--accent-color);
       color: var(--bg-primary);
       transform: scale(1.05);
     }
-  }
 
-  ul {
-    background-color: var(--bg-primary);
-    border-bottom: 1px solid var(--border-color);
+    opacity: 0;
+    position: relative;
+    right: -100%;
 
-    a {
-      &:hover {
-        background-color: var(--accent-color);
-        color: var(--bg-primary);
-      }
+    transition: all 200ms ease-in-out;
 
-      &:active {
-        background-color: var(--accent-hover);
-        color: var(--bg-primary);
-      }
+    &.active {
+      opacity: 1;
+      right: 0;
     }
   }
 }

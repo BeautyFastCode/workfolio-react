@@ -5,6 +5,7 @@ import { DataLoadingPlaceholder } from '../../../shared/components/DataLoadingPl
 import { readQuery } from '../../../shared/lib/api-response';
 import type { Locale } from '../../../shared/lib/locale';
 import { StatisticsGroup } from './StatisticsGroup';
+import './Statistics.css';
 
 type StatisticsProps = {
   locale: Locale;

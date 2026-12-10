@@ -7,6 +7,7 @@ import { aboutSlug, contactSlug, pagePath } from '../../shared/lib/locale';
 import type { Locale } from '../../shared/lib/locale';
 import { contentNavigation } from '../../shared/lib/navigation';
 import type { Theme } from '../../shared/lib/theme';
+import './SiteHeader.css';
 
 type SiteHeaderProps = {
   locale: Locale;

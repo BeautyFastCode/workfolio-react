@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../../shared/components/Icon';
 import type { Locale } from '../../shared/lib/locale';
 import type { Theme } from '../../shared/lib/theme';
+import './ThemeSwitcher.css';
 
 type ThemeSwitcherProps = {
   locale: Locale;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../shared/components/Icon';
 import type { Locale } from '../../shared/lib/locale';
+import './ScrollToTop.css';
 
 type ScrollToTopProps = {
   locale: Locale;

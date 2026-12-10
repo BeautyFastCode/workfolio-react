@@ -1,0 +1,17 @@
+.contact-form {
+  input,
+  textarea {
+    background-color: var(--bg-dark);
+    border-color: var(--border-color);
+
+    &::placeholder {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    &:focus {
+      border-color: var(--accent-hover);
+      box-shadow: none;
+    }
+  }
+}

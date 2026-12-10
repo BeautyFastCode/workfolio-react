@@ -5,6 +5,7 @@ import type { Locale } from '../../shared/lib/locale';
 import { ContactFormField } from './ContactFormField';
 import { contactFields } from './contact-validation';
 import { useContactForm } from './useContactForm';
+import './ContactForm.css';
 
 type ContactFormProps = {
   locale: Locale;

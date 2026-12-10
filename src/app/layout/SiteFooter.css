@@ -16,3 +16,12 @@ footer {
     pointer-events: none;
   }
 }
+
+.logo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  mask-image: url('../../assets/logo-eye.svg');
+  mask-size: contain;
+  background-color: var(--accent-color);
+}

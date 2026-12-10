@@ -6,6 +6,7 @@ import { contentNavigation } from '../../shared/lib/navigation';
 import { readQuery } from '../../shared/lib/api-response';
 import { contactSlug, pagePath } from '../../shared/lib/locale';
 import type { Locale } from '../../shared/lib/locale';
+import './ContactCta.css';
 
 type ContactCtaProps = {
   locale: Locale;

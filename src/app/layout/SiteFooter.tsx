@@ -1,9 +1,9 @@
 import { Container } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import logo from '../../assets/logo-eye.svg';
 import { pagePath } from '../../shared/lib/locale';
 import type { Locale } from '../../shared/lib/locale';
+import './SiteFooter.css';
 
 type SiteFooterProps = {
   locale: Locale;
@@ -18,7 +18,7 @@ export function SiteFooter({ locale, copyright }: SiteFooterProps) {
       <Container className="position-relative z-2">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
           <Link to={pagePath(locale)} className="text-accent fs-4" aria-label={t('layout.home')}>
-            <span className="logo" style={{ maskImage: `url("${logo}")` }} />
+            <span className="logo" />
           </Link>
           <div className="text-center text-muted-custom small text-uppercase tracking-wider">
             {copyright}

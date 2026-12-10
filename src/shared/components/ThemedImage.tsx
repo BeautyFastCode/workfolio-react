@@ -3,6 +3,7 @@ import { Icon } from './Icon';
 import { imageForTheme, localImageUrl } from '../lib/theme';
 import type { Theme } from '../lib/theme';
 import type { LayoutImage } from '../../api/models';
+import './ThemedImage.css';
 
 type ThemedImageProps = LayoutImage & {
   theme: Theme;

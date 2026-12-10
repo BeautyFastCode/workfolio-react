@@ -1,6 +1,7 @@
 import { Col, Row } from 'react-bootstrap';
 import type { PublicStatisticGroup } from '../../../api/models';
 import { Icon } from '../../../shared/components/Icon';
+import './StatisticsGroup.css';
 
 type StatisticsGroupProps = {
   group: PublicStatisticGroup;
