@@ -1,11 +1,31 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-runtime', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
+  server: {
+    proxy: {
+      '/api/v1': {
+        target: 'https://localhost',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/uploads/images': {
+        target: 'https://localhost',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 })
