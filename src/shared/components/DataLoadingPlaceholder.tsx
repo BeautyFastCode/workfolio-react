@@ -2,13 +2,12 @@ import { Alert, Button, Spinner } from 'react-bootstrap';
 import { labels } from '../lib/locale';
 import type { Locale } from '../lib/locale';
 
-export function DataLoadingPlaceholder({
-  locale,
-  query,
-}: {
+type DataLoadingPlaceholderProps = {
   locale: Locale;
   query: { isPending: boolean; isError: boolean; refetch: () => unknown };
-}) {
+};
+
+export function DataLoadingPlaceholder({ locale, query }: DataLoadingPlaceholderProps) {
   const copy = labels[locale];
   if (query.isPending) {
     return (

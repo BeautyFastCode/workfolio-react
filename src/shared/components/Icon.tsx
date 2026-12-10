@@ -154,7 +154,12 @@ for (const icon of [
   }
 }
 
-export function Icon({ name, className }: { name?: string | null; className?: string }) {
+type IconProps = {
+  name?: string | null;
+  className?: string;
+};
+
+export function Icon({ name, className }: IconProps) {
   const icon = name && icons.get(name.trim().replace(/\s+/g, ' '));
   return icon ? <FontAwesomeIcon icon={icon} className={className} aria-hidden="true" /> : null;
 }

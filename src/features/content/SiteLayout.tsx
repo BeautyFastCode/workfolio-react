@@ -12,19 +12,15 @@ import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlace
 import { ThemedImage } from '../../shared/components/ThemedImage';
 import type { Theme } from '../../shared/lib/theme';
 
-export function SiteLayout({
-  locale,
-  activeSlug,
-  theme,
-  toggleTheme,
-  children,
-}: {
+type SiteLayoutProps = {
   locale: Locale;
   activeSlug?: string;
   theme: Theme;
   toggleTheme: () => void;
   children: React.ReactNode;
-}) {
+};
+
+export function SiteLayout({ locale, activeSlug, theme, toggleTheme, children }: SiteLayoutProps) {
   const layout = useGetLayout(locale, {
     query: readQuery((options) => getLayout(locale, options)),
   });

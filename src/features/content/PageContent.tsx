@@ -5,15 +5,13 @@ import { Tasks, Technologies } from '../portfolio/Portfolio';
 import type { Locale } from '../../shared/lib/locale';
 import type { Theme } from '../../shared/lib/theme';
 
-export function PageContent({
-  page,
-  locale,
-  theme,
-}: {
+type PageContentProps = {
   page: PublishedPageResource;
   locale: Locale;
   theme: Theme;
-}) {
+};
+
+export function PageContent({ page, locale, theme }: PageContentProps) {
   const blocks = page.blocks ?? [];
 
   return (

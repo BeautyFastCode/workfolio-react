@@ -4,7 +4,11 @@ import { imageForTheme, localImageUrl } from '../lib/theme';
 import type { Theme } from '../lib/theme';
 import type { LayoutImage } from '../../api/models';
 
-export function ThemedImage({ theme, darkUrl, lightUrl, alt }: LayoutImage & { theme: Theme }) {
+type ThemedImageProps = LayoutImage & {
+  theme: Theme;
+};
+
+export function ThemedImage({ theme, darkUrl, lightUrl, alt }: ThemedImageProps) {
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
   const image = imageForTheme(
     theme,

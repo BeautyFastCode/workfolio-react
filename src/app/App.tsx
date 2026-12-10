@@ -27,7 +27,11 @@ import { DataLoadingPlaceholder } from '../shared/components/DataLoadingPlacehol
 import { storedTheme } from '../shared/lib/theme';
 import type { Theme } from '../shared/lib/theme';
 
-function NotFound({ locale }: { locale: Locale }) {
+type NotFoundProps = {
+  locale: Locale;
+};
+
+function NotFound({ locale }: NotFoundProps) {
   const copy = labels[locale];
   useLayoutEffect(() => {
     document.title = '404 | bogumil.dev';
@@ -113,7 +117,12 @@ function LocalizedPage({ locale, slug, theme, toggleTheme }: LocalizedPageProps)
   );
 }
 
-function PageRoute({ theme, toggleTheme }: { theme: Theme; toggleTheme: () => void }) {
+type PageRouteProps = {
+  theme: Theme;
+  toggleTheme: () => void;
+};
+
+function PageRoute({ theme, toggleTheme }: PageRouteProps) {
   const { locale, slug, '*': rest } = useParams();
   if (!isLocale(locale)) return <NotFound locale="en" />;
   if (rest) return <NotFound locale={locale} />;

@@ -8,7 +8,11 @@ import type { Locale } from '../../shared/lib/locale';
 
 const defaultMessage = { en: 'Please feel free to contact me.', pl: 'Zapraszam do kontaktu.' };
 
-export function ContactCta({ locale }: { locale: Locale }) {
+type ContactCtaProps = {
+  locale: Locale;
+};
+
+export function ContactCta({ locale }: ContactCtaProps) {
   const query = useGetRandomCta(locale, {
     query: {
       ...readQuery((options) => getRandomCta(locale, options)),

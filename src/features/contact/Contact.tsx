@@ -51,7 +51,11 @@ const copy = {
   },
 };
 
-export function ContactLinks({ locale }: { locale: Locale }) {
+type ContactLinksProps = {
+  locale: Locale;
+};
+
+export function ContactLinks({ locale }: ContactLinksProps) {
   const query = useListContactLinks(locale, {
     query: readQuery((options) => listContactLinks(locale, options)),
   });
@@ -74,7 +78,11 @@ export function ContactLinks({ locale }: { locale: Locale }) {
   );
 }
 
-export function ContactForm({ locale }: { locale: Locale }) {
+type ContactFormProps = {
+  locale: Locale;
+};
+
+export function ContactForm({ locale }: ContactFormProps) {
   const text = copy[locale];
   const [message, setMessage] = useState('');
   const [retryDelay, setRetryDelay] = useState(0);

@@ -33,7 +33,11 @@ const labels = {
   },
 };
 
-export function Statistics({ locale }: { locale: Locale }) {
+type StatisticsProps = {
+  locale: Locale;
+};
+
+export function Statistics({ locale }: StatisticsProps) {
   const query = useListStatistics(locale, {
     query: readQuery((options) => listStatistics(locale, options)),
   });
@@ -73,7 +77,12 @@ export function Statistics({ locale }: { locale: Locale }) {
   );
 }
 
-export function Tasks({ locale, theme }: { locale: Locale; theme: Theme }) {
+type TasksProps = {
+  locale: Locale;
+  theme: Theme;
+};
+
+export function Tasks({ locale, theme }: TasksProps) {
   const query = useListTasks(locale, { query: readQuery((options) => listTasks(locale, options)) });
   const items = query.data?.data.items;
   const copy = labels[locale];
@@ -106,7 +115,11 @@ export function Tasks({ locale, theme }: { locale: Locale; theme: Theme }) {
   );
 }
 
-function TechnologyGroups({ groups }: { groups: PublicTechnologyGroup[] }) {
+type TechnologyGroupsProps = {
+  groups: PublicTechnologyGroup[];
+};
+
+function TechnologyGroups({ groups }: TechnologyGroupsProps) {
   return (
     <Container className="technologies mt-4">
       {groups.map((group, index) => (
@@ -128,15 +141,13 @@ function TechnologyGroups({ groups }: { groups: PublicTechnologyGroup[] }) {
   );
 }
 
-export function Technologies({
-  locale,
-  other,
-  title,
-}: {
+type TechnologiesProps = {
   locale: Locale;
   other: boolean;
   title?: string;
-}) {
+};
+
+export function Technologies({ locale, other, title }: TechnologiesProps) {
   const query = useListTechnologies(locale, {
     query: readQuery((options) => listTechnologies(locale, options)),
   });
