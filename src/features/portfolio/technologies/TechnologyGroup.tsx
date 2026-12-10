@@ -14,7 +14,7 @@ export function TechnologyGroup({ group }: TechnologyGroupProps) {
       <Row className="g-3">
         {group.items?.map((item, index) => (
           <Col xs={6} md={4} lg={3} key={`${item.name}-${index}`}>
-            <div className="technologies-card text-center h-100">
+            <div className="technology-card text-center h-100">
               <Icon name={item.icon} className="text-accent" />
               <span>{item.name}</span>
             </div>

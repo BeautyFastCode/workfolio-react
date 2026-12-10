@@ -20,7 +20,7 @@ export function ScrollToTop({ locale }: ScrollToTopProps) {
   }, []);
 
   return (
-    <div className="go-top">
+    <div className="scroll-to-top">
       <button
         type="button"
         className={canScrollUp ? 'active rounded-circle' : 'rounded-circle'}

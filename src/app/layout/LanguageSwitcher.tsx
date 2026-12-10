@@ -11,7 +11,7 @@ type LanguageSwitcherProps = {
 export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
   const { t } = useTranslation('translation', { lng: locale });
   return (
-    <Dropdown align="end" className="locale-switcher">
+    <Dropdown align="end" className="language-switcher">
       <Dropdown.Toggle
         as="button"
         type="button"

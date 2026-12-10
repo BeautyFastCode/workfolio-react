@@ -18,7 +18,7 @@ export function PageContent({ page, locale, theme }: PageContentProps) {
   const blocks = page.blocks ?? [];
 
   return (
-    <article className="py-5">
+    <article className="page-content py-5">
       <Container className="py-4 text-center max-w-800">
         <h2 className="display-6 text-uppercase mb-4">{page.title}</h2>
         <div className="text-start mt-3">

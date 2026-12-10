@@ -19,7 +19,7 @@ type SiteHeaderProps = {
 export function SiteHeader({ locale, header, theme, fallback }: SiteHeaderProps) {
   const { t } = useTranslation('translation', { lng: locale });
   return (
-    <header className="position-relative overflow-hidden d-flex align-items-center py-5">
+    <header className="site-header position-relative overflow-hidden d-flex align-items-center py-5">
       <div className="bg-overlay" />
       <Container className="position-relative z-2 py-4">
         {header ? (

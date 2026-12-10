@@ -1,42 +1,40 @@
-.technologies {
-  .technologies-card {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem 0.5rem;
-    padding: clamp(0.75rem, 3vw, 1.5rem) min(1.5rem, 2vw);
-    background-color: var(--bg-secondary);
-    color: var(--text-muted);
+.technology-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem) min(1.5rem, 2vw);
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
 
-    border: 1px solid transparent;
-    border-radius: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
 
-    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+  i,
+  svg {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    opacity: 0.8;
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    background-color: var(--bg-dark);
+    border-color: var(--accent-hover);
+    box-shadow: var(--shadow-sm);
 
     i,
     svg {
-      flex-shrink: 0;
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
-
-    span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    &:hover {
-      transform: translateY(-6px);
-      background-color: var(--bg-dark);
-      border-color: var(--accent-hover);
-      box-shadow: var(--shadow-sm);
-
-      i,
-      svg {
-        color: var(--accent-hover);
-      }
+      color: var(--accent-hover);
     }
   }
 }

@@ -1,4 +1,4 @@
-footer {
+footer:where(.site-footer) {
   border-top: 1px solid var(--border-color);
 
   .bg-overlay {
@@ -17,7 +17,7 @@ footer {
   }
 }
 
-.logo {
+.site-footer-logo {
   display: block;
   width: 100px;
   height: 100px;

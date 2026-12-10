@@ -20,7 +20,7 @@ export function ContactLinks({ locale }: ContactLinksProps) {
   if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />;
 
   return (
-    <Row className="contact-data g-2 mt-3 text-center">
+    <Row className="contact-links g-2 mt-3 text-center">
       {items.map(({ name, href, icon }, index) => (
         <Col md={4} key={`${href}-${index}`}>
           <a href={href} target="_blank" rel="noopener noreferrer">

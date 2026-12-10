@@ -1,4 +1,4 @@
-.locale-switcher {
+.language-switcher {
   position: fixed;
   top: 12.5rem;
   right: 1.25rem;
@@ -41,11 +41,11 @@
   }
 }
 
-.locale-switcher .dropdown-toggle::after {
+.language-switcher .dropdown-toggle::after {
   display: none;
 }
 
-.locale-switcher .dropdown-item.active {
+.language-switcher .dropdown-item.active {
   background-color: var(--accent-color);
   color: var(--bg-primary);
 }

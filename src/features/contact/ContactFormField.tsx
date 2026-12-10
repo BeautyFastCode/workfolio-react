@@ -17,7 +17,7 @@ export function ContactFormField({ field, locale, registration, error }: Contact
   const errorId = `contact-${field}-error`;
 
   return (
-    <Form.Group controlId={`contact-${field}`} className="mb-3">
+    <Form.Group controlId={`contact-${field}`} className="contact-form-field mb-3">
       <Form.Label>{t(`contact.fields.${field}.label`)}</Form.Label>
       <Form.Control
         as={field === 'message' ? 'textarea' : 'input'}

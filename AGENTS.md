@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 
 - `src/main.tsx` mounts the React application. `src/app/App.tsx` contains the root component. Global styles are loaded through `src/index.css` from `src/shared/styles/`.
-- Keep component-specific styles in a plain `.css` file next to the component. Import the file from that component.
+- Keep component-specific styles in a plain `.css` file next to the component. Import the file from that component. Use the component name in kebab-case for its root class, such as `LanguageSwitcher` and `.language-switcher`. Name styled elements directly when the component has no single root.
 - Put assets imported by components in `src/assets/`. Put static files served by URL, such as the favicon, in `public/`.
 - Orval generates TanStack Query hooks in `src/api/generated.ts` and API types in `src/api/models/`. Make generation changes through the OpenAPI schema or `orval.config.ts`, then commit the regenerated files.
 

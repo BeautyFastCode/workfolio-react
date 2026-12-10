@@ -46,7 +46,7 @@ export function SiteNavigation({ locale, activeSlug }: SiteNavigationProps) {
       ref={nav}
       sticky="top"
       expand="md"
-      className="py-3"
+      className="site-navigation py-3"
       aria-label={t('layout.navigation')}
     >
       <Container className="justify-content-center">

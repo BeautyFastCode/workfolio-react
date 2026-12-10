@@ -1,8 +1,8 @@
-.navbar {
+.site-navigation {
   --bs-navbar-active-color: var(--accent-color);
 }
 
-nav {
+nav:where(.site-navigation) {
   background-color: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
   z-index: 1000;

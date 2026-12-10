@@ -24,7 +24,7 @@ export function Technologies({ locale, other, title }: TechnologiesProps) {
 
   const groups = other ? query.data?.data.other : query.data?.data.highlighted;
   const content = groups?.length ? (
-    <Container className="technologies mt-4">
+    <Container className="mt-4">
       {groups.map((group, index) => (
         <TechnologyGroup key={`${group.name}-${index}`} group={group} />
       ))}

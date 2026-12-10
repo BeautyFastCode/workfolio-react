@@ -1,4 +1,4 @@
-header {
+header:where(.site-header) {
   min-height: 30rem;
 
   background-color: var(--bg-secondary);

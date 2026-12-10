@@ -18,7 +18,7 @@ export function ThemedImage({ theme, darkUrl, lightUrl, alt }: ThemedImageProps)
   );
 
   return (
-    <div className="image-x-box">
+    <div className="themed-image">
       {image ? (
         <img
           key={image}
@@ -31,10 +31,10 @@ export function ThemedImage({ theme, darkUrl, lightUrl, alt }: ThemedImageProps)
         />
       ) : (
         <>
-          <div className="image-x-line1" />
-          <div className="image-x-line2" />
+          <div className="themed-image-line-1" />
+          <div className="themed-image-line-2" />
           <div
-            className="image-x-fallback"
+            className="themed-image-fallback"
             role={alt ? 'img' : undefined}
             aria-label={alt ?? undefined}
           >
