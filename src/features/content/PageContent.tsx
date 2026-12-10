@@ -2,7 +2,8 @@ import { Container } from 'react-bootstrap';
 import type { PublishedPageResource } from '../../api/models';
 import { ContactForm } from '../contact/ContactForm';
 import { ContactLinks } from '../contact/ContactLinks';
-import { Tasks, Technologies } from '../portfolio/Portfolio';
+import { Tasks } from '../portfolio/tasks/Tasks';
+import { Technologies } from '../portfolio/technologies/Technologies';
 import type { Locale } from '../../shared/lib/locale';
 import type { Theme } from '../../shared/lib/theme';
 

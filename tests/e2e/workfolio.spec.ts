@@ -20,6 +20,7 @@ async function mockApi(
     const pl = locale === 'pl';
     const about = pl ? 'o-mnie' : 'about';
     const contact = pl ? 'kontakt' : 'contact';
+    const tasks = pl ? 'zadania' : 'tasks';
     const pages = {
       [about]: {
         slug: about,
@@ -42,6 +43,11 @@ async function mockApi(
         title: pl ? 'Kontakt' : 'Contact',
         blocks: [section('contactLinks'), section('contactForm')],
       },
+      [tasks]: {
+        slug: tasks,
+        title: pl ? 'Zadania' : 'Tasks',
+        blocks: [section('tasks')],
+      },
     };
     const data: Record<string, object> = {
       home: pages[about],
@@ -61,6 +67,16 @@ async function mockApi(
         other: [{ name: 'Database', items: [{ name: 'PostgreSQL' }] }],
       },
       statistics: { groups: [{ name: 'Projects', items: [{ name: 'APIs', value: '12' }] }] },
+      tasks: {
+        items: [
+          {
+            name: 'Sample integration',
+            description: 'Example task description.',
+            tools: 'Example tool',
+            impact: 'Example result',
+          },
+        ],
+      },
       'contact-links': { items: [{ name: 'Email', href: 'mailto:portfolio@example.org' }] },
       'cta/random': { message: 'Sample message' },
     };
@@ -122,6 +138,18 @@ test('loads a direct link, expands technologies and renders an API 404', async (
   await expect(page.getByRole('heading', { name: 'Not Found' })).toBeVisible();
   await page.getByRole('link', { name: 'Return to the homepage' }).click();
   await expect(page).toHaveURL(/\/en$/);
+});
+
+test('renders tasks and statistics from the portfolio API', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/en/tasks');
+  const article = page.getByRole('article');
+  await expect(article.getByRole('heading', { name: 'Sample integration' })).toBeVisible();
+  await expect(article.getByText('Tools: Example tool')).toBeVisible();
+  await expect(article.getByText('Measurable Impact: Example result')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Statistics' })).toBeVisible();
+  await expect(page.getByText('APIs', { exact: true })).toBeVisible();
+  await expect(page.getByText('12', { exact: true })).toBeVisible();
 });
 
 test('rotates CTA and retains the last message on a failed refresh', async ({ page }) => {
