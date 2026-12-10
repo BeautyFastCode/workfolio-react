@@ -13,9 +13,12 @@ export function imageForTheme(theme: Theme, darkUrl?: string | null, lightUrl?: 
 }
 
 export function localImageUrl(url: string) {
-  if (!import.meta.env.DEV) return url;
-  const parsed = URL.canParse(url) ? new URL(url) : undefined;
-  return parsed?.origin === 'https://localhost' && parsed.pathname.startsWith('/uploads/images/')
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  if (!import.meta.env.DEV || !backendUrl || !URL.canParse(url)) return url;
+
+  const parsed = new URL(url);
+  return parsed.origin === new URL(backendUrl).origin &&
+    parsed.pathname.startsWith('/uploads/images/')
     ? parsed.pathname + parsed.search
     : url;
 }

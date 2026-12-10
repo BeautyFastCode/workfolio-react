@@ -4,7 +4,7 @@ Publiczne portfolio Workfolio w React i React Bootstrap. Treści PL/EN oraz form
 
 ## Uruchomienie lokalne
 
-Uruchom backend Workfolio pod `https://localhost`, a w tym katalogu wykonaj `npm ci` i `npm run dev`. Vite przekazuje `/api/v1` i lokalne pliki z `/uploads/images` do backendu. Proxy deweloperskie akceptuje lokalny certyfikat self-signed.
+Skopiuj `.env.example` do `.env` i ustaw `VITE_BACKEND_URL` na adres backendu z protokołem i ewentualnym portem, np. `https://localhost`. Uruchom backend, a w tym katalogu wykonaj `npm ci` i `npm run dev`. Vite przekazuje `/api/v1` i `/uploads/images` pod ustawiony adres. Proxy deweloperskie akceptuje certyfikat self-signed. Po zmianie adresu uruchom ponownie Vite.
 
 `npm run build` tworzy katalog `dist/`. Przy hostowaniu buildu ścieżki `/api/v1` kieruj do Symfony, a wejścia na podstrony React do `index.html`. Obrazy w produkcji korzystają z adresów zwracanych przez API.
 
