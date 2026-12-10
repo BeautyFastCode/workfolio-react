@@ -6,7 +6,7 @@ import { BrowserRouter } from 'react-router';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
 import App from './App';
-import { ApiError } from './shared/api-response';
+import { ApiError } from './shared/lib/api-response';
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,6 +1,6 @@
 import { Alert, Button, Spinner } from 'react-bootstrap';
-import { labels } from './locale';
-import type { Locale } from './locale';
+import { labels } from '../lib/locale';
+import type { Locale } from '../lib/locale';
 
 export function DataLoadingPlaceholder({
   locale,

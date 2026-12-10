@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Col, Container, Dropdown, Nav, Navbar, Row } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { getLayout, listNavigation, useGetLayout, useListNavigation } from '../../api/generated';
-import { contentNavigation } from '../../shared/navigation';
+import { contentNavigation } from '../../shared/lib/navigation';
 import logo from '../../assets/logo-eye.svg';
-import { readQuery } from '../../shared/api-response';
-import { Icon } from '../../shared/Icon';
-import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/locale';
-import type { Locale } from '../../shared/locale';
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
-import { ThemedImage } from '../../shared/ThemedImage';
-import type { Theme } from '../../shared/theme';
+import { readQuery } from '../../shared/lib/api-response';
+import { Icon } from '../../shared/components/Icon';
+import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/lib/locale';
+import type { Locale } from '../../shared/lib/locale';
+import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlaceholder';
+import { ThemedImage } from '../../shared/components/ThemedImage';
+import type { Theme } from '../../shared/lib/theme';
 
 export function SiteLayout({
   locale,

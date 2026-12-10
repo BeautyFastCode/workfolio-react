@@ -1,4 +1,4 @@
-import type { WorkfolioProblem } from '../api/models';
+import type { WorkfolioProblem } from '../../api/models';
 
 export class ApiError extends Error {
   readonly status: number;

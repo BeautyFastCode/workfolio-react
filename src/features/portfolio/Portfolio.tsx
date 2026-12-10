@@ -9,12 +9,12 @@ import {
   useListTechnologies,
 } from '../../api/generated';
 import type { PublicTechnologyGroup } from '../../api/models';
-import { readQuery } from '../../shared/api-response';
-import { Icon } from '../../shared/Icon';
-import type { Locale } from '../../shared/locale';
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
-import { ThemedImage } from '../../shared/ThemedImage';
-import type { Theme } from '../../shared/theme';
+import { readQuery } from '../../shared/lib/api-response';
+import { Icon } from '../../shared/components/Icon';
+import type { Locale } from '../../shared/lib/locale';
+import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlaceholder';
+import { ThemedImage } from '../../shared/components/ThemedImage';
+import type { Theme } from '../../shared/lib/theme';
 
 const labels = {
   en: {

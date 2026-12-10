@@ -19,13 +19,13 @@ import { ContactCta } from '../features/call-to-action/ContactCta';
 import { PageContent } from '../features/content/PageContent';
 import { SiteLayout } from '../features/content/SiteLayout';
 import { Statistics } from '../features/portfolio/Portfolio';
-import { ApiError, readQuery } from '../shared/api-response';
-import { isLocale, labels, pagePath } from '../shared/locale';
-import type { Locale } from '../shared/locale';
-import { scrollToContent } from '../shared/navigation';
-import { DataLoadingPlaceholder } from '../shared/DataLoadingPlaceholder';
-import { storedTheme } from '../shared/theme';
-import type { Theme } from '../shared/theme';
+import { ApiError, readQuery } from '../shared/lib/api-response';
+import { isLocale, labels, pagePath } from '../shared/lib/locale';
+import type { Locale } from '../shared/lib/locale';
+import { scrollToContent } from '../shared/lib/navigation';
+import { DataLoadingPlaceholder } from '../shared/components/DataLoadingPlaceholder';
+import { storedTheme } from '../shared/lib/theme';
+import type { Theme } from '../shared/lib/theme';
 
 function NotFound({ locale }: { locale: Locale }) {
   const copy = labels[locale];

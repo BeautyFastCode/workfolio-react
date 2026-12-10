@@ -1,10 +1,10 @@
 import { Container } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { getRandomCta, useGetRandomCta } from '../../api/generated';
-import { contentNavigation } from '../../shared/navigation';
-import { readQuery } from '../../shared/api-response';
-import { contactSlug, labels, pagePath } from '../../shared/locale';
-import type { Locale } from '../../shared/locale';
+import { contentNavigation } from '../../shared/lib/navigation';
+import { readQuery } from '../../shared/lib/api-response';
+import { contactSlug, labels, pagePath } from '../../shared/lib/locale';
+import type { Locale } from '../../shared/lib/locale';
 
 const defaultMessage = { en: 'Please feel free to contact me.', pl: 'Zapraszam do kontaktu.' };
 

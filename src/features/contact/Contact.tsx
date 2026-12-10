@@ -7,10 +7,10 @@ import {
   useListContactLinks,
   useSubmitContactMessage,
 } from '../../api/generated';
-import { ApiError, expectStatus, readQuery } from '../../shared/api-response';
-import { Icon } from '../../shared/Icon';
-import type { Locale } from '../../shared/locale';
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
+import { ApiError, expectStatus, readQuery } from '../../shared/lib/api-response';
+import { Icon } from '../../shared/components/Icon';
+import type { Locale } from '../../shared/lib/locale';
+import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlaceholder';
 import { contactFields, normalizeContact, validateContactField } from './contact-validation';
 import type { ContactField } from './contact-validation';
 
