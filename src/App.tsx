@@ -3,6 +3,7 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { Button } from "react-bootstrap"
 
 function App() {
   const [count, setCount] = useState(0)
@@ -10,6 +11,15 @@ function App() {
   return (
     <>
       <section id="center">
+
+        <button className="btn btn-primary">
+          Testowy przycisk, a to tam to
+        </button>
+
+        <Button variant="secondary">
+          Testowy przycisk 3, to jest to
+        </Button>
+
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
           <img src={reactLogo} className="framework" alt="React logo" />
