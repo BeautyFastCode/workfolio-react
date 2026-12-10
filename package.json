@@ -9,7 +9,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run src",
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check src tests docs/plans README.md index.html vite.config.ts playwright.config.ts .prettierrc.json"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.3.1",

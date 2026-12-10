@@ -1,0 +1,180 @@
+import { expect, test } from '@playwright/test'
+import type { Page, Route } from '@playwright/test'
+
+const section = (content: string) => ({ name: content, type: 'section', content })
+
+async function mockApi(
+  page: Page,
+  overrides: Record<string, (route: Route) => Promise<void>> = {},
+) {
+  await page.route('**/api/v1/**', async (route) => {
+    const [, locale, endpoint] =
+      new URL(route.request().url()).pathname.match(/\/api\/v1\/([^/]+)\/(.+)/) ?? []
+    const pl = locale === 'pl'
+    const about = pl ? 'o-mnie' : 'about'
+    const pages = {
+      [about]: {
+        slug: about,
+        title: pl ? 'O mnie' : 'About me',
+        menuTitle: pl ? 'O mnie' : 'About',
+        blocks: [{ type: 'html', name: 'intro', content: '<p>Workfolio biography</p>' }],
+      },
+      technologies: {
+        slug: 'technologies',
+        title: 'Technologies',
+        blocks: [
+          { type: 'text', name: 'first', content: 'Key technologies' },
+          section('highlightedTechnologies'),
+          { type: 'text', name: 'second', content: 'Other technologies' },
+          section('otherTechnologies'),
+        ],
+      },
+      contact: {
+        slug: 'contact',
+        title: 'Contact',
+        blocks: [section('contactLinks'), section('contactForm')],
+      },
+    }
+    const data: Record<string, object> = {
+      home: pages[about],
+      layout: {
+        header: { siteName: 'bogumil.dev', title: 'Bogumił Brzeziński', subtitle: 'Developer' },
+        footer: { copyright: 'Workfolio' },
+      },
+      navigation: {
+        items: Object.values(pages).map(({ slug, title }) => ({ slug, menuTitle: title })),
+      },
+      technologies: {
+        highlighted: [{ name: 'Main', items: [{ name: 'React' }] }],
+        other: [{ name: 'Database', items: [{ name: 'PostgreSQL' }] }],
+      },
+      statistics: { groups: [{ name: 'Projects', items: [{ name: 'APIs', value: '12' }] }] },
+      'contact-links': { items: [{ name: 'Email', href: 'mailto:local@example.org' }] },
+      'cta/random': { message: 'Sample message' },
+    }
+    if (overrides[endpoint]) return overrides[endpoint](route)
+    const result = endpoint?.startsWith('pages/') ? pages[endpoint.slice(6)] : data[endpoint]
+    return result
+      ? route.fulfill({ json: result })
+      : route.fulfill({
+          status: 404,
+          json: { title: 'Not Found', type: 'about:blank', status: 404 },
+        })
+  })
+}
+
+async function fillContact(page: Page) {
+  await page.getByLabel('Full name').fill('Ada Lovelace')
+  await page.getByLabel('Email address').fill('ada@example.org')
+  await page.getByLabel('Subject').fill('Workfolio request')
+  await page.getByLabel('Message', { exact: true }).fill('Please send more details.')
+}
+
+test('routes, restores the theme after reload and switches language', async ({ page }) => {
+  await mockApi(page)
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/en$/)
+  await expect(
+    page.getByRole('navigation').getByRole('link', { name: 'About me' }),
+  ).toHaveAttribute('aria-current', 'page')
+  await page.getByRole('button', { name: 'Switch light/dark theme' }).click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'light')
+  await page.getByRole('button', { name: 'Switch site language' }).focus()
+  await page.keyboard.press('Enter')
+  await page.getByRole('link', { name: 'Polski' }).click()
+  await expect(page).toHaveURL(/\/pl$/)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pl')
+  await expect(page.getByRole('heading', { name: 'O mnie', exact: true })).toBeVisible()
+})
+
+test('loads a direct link, expands technologies and renders an API 404', async ({ page }) => {
+  await mockApi(page)
+  await page.goto('/en/technologies')
+  await expect(page.getByText('React', { exact: true })).toBeVisible()
+  await expect(page.getByText('PostgreSQL')).toBeHidden()
+  await page.getByRole('button', { name: 'Show more' }).click()
+  await expect(page.getByText('PostgreSQL')).toBeVisible()
+  await page.getByRole('button', { name: 'Show less' }).click()
+  await expect(page.getByText('PostgreSQL')).toBeHidden()
+  await page.goto('/en/missing')
+  await expect(page.getByRole('heading', { name: 'Not Found' })).toBeVisible()
+  await page.getByRole('link', { name: 'Return to the homepage' }).click()
+  await expect(page).toHaveURL(/\/en$/)
+})
+
+test('rotates CTA and retains the last message on a failed refresh', async ({ page }) => {
+  let message = 'CTA 1'
+  let fail = false
+  let failedRefreshes = 0
+  await mockApi(page, {
+    'cta/random': (route) => {
+      if (!fail) return route.fulfill({ json: { message } })
+      failedRefreshes += 1
+      return route.fulfill({ status: 500, json: { status: 500 } })
+    },
+  })
+  await page.clock.install()
+  await page.goto('/en')
+  await expect(page.getByText('CTA 1')).toBeVisible()
+  message = 'CTA 2'
+  await page.clock.fastForward(5200)
+  await expect(page.getByText('CTA 2')).toBeVisible()
+  fail = true
+  await page.clock.fastForward(5200)
+  await expect.poll(() => failedRefreshes).toBeGreaterThan(0)
+  await expect(page.getByText('CTA 2')).toBeVisible()
+})
+
+test('preserves inputs on 422, 429 and a network failure, then accepts 204', async ({ page }) => {
+  let requests = 0
+  await mockApi(page, {
+    'contact-messages': async (route) => {
+      requests += 1
+      expect(route.request().method()).toBe('POST')
+      expect(route.request().postDataJSON()).toEqual({
+        fullName: 'Ada Lovelace',
+        email: 'ada@example.org',
+        subject: 'Workfolio request',
+        message: 'Please send more details.',
+      })
+      if (requests === 1)
+        return route.fulfill({
+          status: 422,
+          json: {
+            status: 422,
+            violations: [
+              { propertyPath: 'email', code: 'invalid', message: 'Email rejected by API' },
+            ],
+          },
+        })
+      if (requests === 2)
+        return route.fulfill({
+          status: 429,
+          headers: { 'Retry-After': '2' },
+          json: { status: 429 },
+        })
+      if (requests === 3) return route.abort('failed')
+      return route.fulfill({ status: 204 })
+    },
+  })
+  await page.goto('/en/contact')
+  const send = page.getByRole('button', { name: 'Send message' })
+  await send.click()
+  await expect(page.getByLabel('Full name')).toBeFocused()
+  expect(requests).toBe(0)
+  await fillContact(page)
+  await send.click()
+  await expect(page.getByText('Email rejected by API')).toBeVisible()
+  await expect(page.getByLabel('Email address')).toBeFocused()
+  await send.click()
+  await expect(page.getByText('Too many attempts.')).toBeVisible()
+  await expect(send).toBeDisabled()
+  await expect(send).toBeEnabled()
+  await send.click()
+  await expect(page.getByText('Could not send the message.')).toBeVisible()
+  await expect(page.getByLabel('Message', { exact: true })).toHaveValue('Please send more details.')
+  await send.click()
+  await expect(page.getByText('Thank you for your message.')).toBeVisible()
+  expect(requests).toBe(4)
+})

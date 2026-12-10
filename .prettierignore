@@ -1,0 +1,6 @@
+/src/api/generated.ts
+/src/api/models/
+/package-lock.json
+/dist/
+/playwright-report/
+/test-results/
