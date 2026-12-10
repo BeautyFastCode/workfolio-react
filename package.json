@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "api:generate": "orval",
+    "api:generate:local": "NODE_TLS_REJECT_UNAUTHORIZED=0 orval",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
@@ -42,6 +43,7 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "dotenv": "^18.0.10",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",

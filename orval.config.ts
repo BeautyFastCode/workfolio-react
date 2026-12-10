@@ -2,7 +2,11 @@ import { defineConfig } from 'orval';
 
 export default defineConfig({
   api: {
-    input: 'https://localhost/api/docs.jsonopenapi',
+    input: {
+      target:
+        process.env.OPENAPI_URL ??
+        'https://localhost/api/docs.jsonopenapi',
+    },
     output: {
       target: './src/api/generated.ts',
       schemas: './src/api/models',
