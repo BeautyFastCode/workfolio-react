@@ -19,6 +19,7 @@ async function mockApi(
       new URL(route.request().url()).pathname.match(/\/api\/v1\/([^/]+)\/(.+)/) ?? [];
     const pl = locale === 'pl';
     const about = pl ? 'o-mnie' : 'about';
+    const contact = pl ? 'kontakt' : 'contact';
     const pages = {
       [about]: {
         slug: about,
@@ -36,9 +37,9 @@ async function mockApi(
           section('otherTechnologies'),
         ],
       },
-      contact: {
-        slug: 'contact',
-        title: 'Contact',
+      [contact]: {
+        slug: contact,
+        title: pl ? 'Kontakt' : 'Contact',
         blocks: [section('contactLinks'), section('contactForm')],
       },
     };
@@ -99,6 +100,11 @@ test('routes, restores the theme after reload and switches language', async ({ p
   await expect(page).toHaveTitle('O mnie | portfolio.example.test');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
   await expect(page.getByRole('heading', { name: 'O mnie', exact: true })).toBeVisible();
+  await page.getByRole('navigation').getByRole('link', { name: 'Kontakt' }).click();
+  await expect(page.getByLabel('Imię i nazwisko')).toBeVisible();
+  await page.getByRole('button', { name: 'Wyślij wiadomość' }).click();
+  await expect(page.getByLabel('Imię i nazwisko')).toBeFocused();
+  await expect(page.getByText('To pole jest wymagane.').first()).toBeVisible();
 });
 
 test('loads a direct link, expands technologies and renders an API 404', async ({ page }) => {

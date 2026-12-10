@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
+import './shared/i18n';
 import App from './App';
 import { ApiError } from './shared/lib/api-response';
 

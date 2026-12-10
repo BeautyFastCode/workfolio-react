@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Container } from 'react-bootstrap';
 import {
   Link,
@@ -20,7 +21,7 @@ import { PageContent } from '../features/content/PageContent';
 import { SiteLayout } from '../features/content/SiteLayout';
 import { Statistics } from '../features/portfolio/Portfolio';
 import { ApiError, readQuery } from '../shared/lib/api-response';
-import { isLocale, labels, pagePath } from '../shared/lib/locale';
+import { isLocale, pagePath } from '../shared/lib/locale';
 import type { Locale } from '../shared/lib/locale';
 import { scrollToContent } from '../shared/lib/navigation';
 import { DataLoadingPlaceholder } from '../shared/components/DataLoadingPlaceholder';
@@ -32,8 +33,8 @@ type NotFoundProps = {
 };
 
 function NotFound({ locale }: NotFoundProps) {
-  const copy = labels[locale];
-  const heading = locale === 'pl' ? 'Nie znaleziono strony' : 'Not Found';
+  const { t } = useTranslation('translation', { lng: locale });
+  const heading = t('notFound.heading');
 
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
@@ -46,9 +47,9 @@ function NotFound({ locale }: NotFoundProps) {
         <div className="col-md-8 col-lg-6 text-center">
           <div className="display-1 text-accent">404</div>
           <h1 className="mb-3">{heading}</h1>
-          <p className="mb-4">{copy.notFound}</p>
+          <p className="mb-4">{t('notFound.description')}</p>
           <Link to={pagePath(locale)} className="btn btn-secondary">
-            {copy.back}
+            {t('notFound.back')}
           </Link>
         </div>
       </div>

@@ -1,0 +1,52 @@
+{
+  "layout": {
+    "about": "About me",
+    "contact": "Contact",
+    "home": "Home page",
+    "navigation": "Main navigation",
+    "theme": "Switch light/dark theme",
+    "language": "Switch site language",
+    "scrollToTop": "Scroll to top",
+    "languages": { "en": "English", "pl": "Polski" }
+  },
+  "data": {
+    "loading": "Loading…",
+    "empty": "No content available.",
+    "error": "Could not load content.",
+    "retry": "Try again"
+  },
+  "notFound": {
+    "heading": "Not Found",
+    "description": "The requested page could not be located.",
+    "back": "Return to the homepage"
+  },
+  "portfolio": {
+    "statistics": "Statistics",
+    "tools": "Tools",
+    "impact": "Measurable Impact",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "cta": {
+    "defaultMessage": "Please feel free to contact me."
+  },
+  "contact": {
+    "fields": {
+      "fullName": { "label": "Full name", "placeholder": "Enter your full name" },
+      "email": { "label": "Email address", "placeholder": "Enter your email address" },
+      "subject": { "label": "Subject", "placeholder": "Enter the message subject" },
+      "message": { "label": "Message", "placeholder": "Enter your message" }
+    },
+    "submit": "Send message",
+    "pending": "Sending…",
+    "success": "Thank you for your message. I will contact you as soon as possible.",
+    "failure": "Could not send the message. Please try again.",
+    "limited": "Too many attempts. Try again in a moment.",
+    "validation": {
+      "required": "This field is required.",
+      "short": "This value is too short.",
+      "long": "This value is too long.",
+      "email": "Enter a valid email address."
+    }
+  }
+}

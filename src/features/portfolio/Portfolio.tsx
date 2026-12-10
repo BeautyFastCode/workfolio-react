@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button, Col, Collapse, Container, Row } from 'react-bootstrap';
 import {
   listStatistics,
@@ -16,28 +17,12 @@ import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlace
 import { ThemedImage } from '../../shared/components/ThemedImage';
 import type { Theme } from '../../shared/lib/theme';
 
-const labels = {
-  en: {
-    statistics: 'Statistics',
-    tools: 'Tools',
-    impact: 'Measurable Impact',
-    more: 'Show more',
-    less: 'Show less',
-  },
-  pl: {
-    statistics: 'Statystyki',
-    tools: 'Narzędzia',
-    impact: 'Mierzalny wpływ',
-    more: 'Pokaż więcej',
-    less: 'Pokaż mniej',
-  },
-};
-
 type StatisticsProps = {
   locale: Locale;
 };
 
 export function Statistics({ locale }: StatisticsProps) {
+  const { t } = useTranslation('translation', { lng: locale });
   const query = useListStatistics(locale, {
     query: readQuery((options) => listStatistics(locale, options)),
   });
@@ -46,7 +31,7 @@ export function Statistics({ locale }: StatisticsProps) {
     <section className="statistics py-5 bg-tinted-section position-relative">
       <Container className="py-4 max-w-800">
         <div className="text-center">
-          <h2 className="display-6 text-uppercase mb-1">{labels[locale].statistics}</h2>
+          <h2 className="display-6 text-uppercase mb-1">{t('portfolio.statistics')}</h2>
         </div>
         {groups?.length ? (
           groups.map((group, index) => (
@@ -83,9 +68,9 @@ type TasksProps = {
 };
 
 export function Tasks({ locale, theme }: TasksProps) {
+  const { t } = useTranslation('translation', { lng: locale });
   const query = useListTasks(locale, { query: readQuery((options) => listTasks(locale, options)) });
   const items = query.data?.data.items;
-  const copy = labels[locale];
   if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />;
   return (
     <Row className="g-4 align-items-start mt-4 mb-5">
@@ -103,10 +88,10 @@ export function Tasks({ locale, theme }: TasksProps) {
             <h3 className="mb-3">{task.name}</h3>
             <p className="mb-2">{task.description}</p>
             <p className="mb-2">
-              <strong className="text-accent">{copy.tools}:</strong> {task.tools}
+              <strong className="text-accent">{t('portfolio.tools')}:</strong> {task.tools}
             </p>
             <p className="mb-0">
-              <strong className="text-accent">{copy.impact}:</strong> {task.impact}
+              <strong className="text-accent">{t('portfolio.impact')}:</strong> {task.impact}
             </p>
           </Col>
         </Fragment>
@@ -148,6 +133,7 @@ type TechnologiesProps = {
 };
 
 export function Technologies({ locale, other, title }: TechnologiesProps) {
+  const { t } = useTranslation('translation', { lng: locale });
   const query = useListTechnologies(locale, {
     query: readQuery((options) => listTechnologies(locale, options)),
   });
@@ -183,7 +169,7 @@ export function Technologies({ locale, other, title }: TechnologiesProps) {
             name={expanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'}
             className="me-1"
           />
-          {expanded ? labels[locale].less : labels[locale].more}
+          {expanded ? t('portfolio.showLess') : t('portfolio.showMore')}
         </Button>
       </div>
       <Collapse in={expanded}>

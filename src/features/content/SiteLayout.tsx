@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Col, Container, Dropdown, Nav, Navbar, Row } from 'react-bootstrap';
 import { Link } from 'react-router';
 import { getLayout, listNavigation, useGetLayout, useListNavigation } from '../../api/generated';
@@ -6,7 +7,7 @@ import { contentNavigation } from '../../shared/lib/navigation';
 import logo from '../../assets/logo-eye.svg';
 import { readQuery } from '../../shared/lib/api-response';
 import { Icon } from '../../shared/components/Icon';
-import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/lib/locale';
+import { aboutSlug, contactSlug, pagePath } from '../../shared/lib/locale';
 import type { Locale } from '../../shared/lib/locale';
 import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlaceholder';
 import { ThemedImage } from '../../shared/components/ThemedImage';
@@ -29,6 +30,7 @@ export function SiteLayout({
   toggleTheme,
   children,
 }: SiteLayoutProps) {
+  const { t } = useTranslation('translation', { lng: locale });
   const layout = useGetLayout(locale, {
     query: readQuery((options) => getLayout(locale, options)),
   });
@@ -37,8 +39,8 @@ export function SiteLayout({
   });
   const header = layout.data?.data.header;
   const footer = layout.data?.data.footer;
-  const copy = labels[locale];
-  const documentTitle = [pageTitle, header?.siteName].filter(Boolean).join(' | ') || copy.home;
+  const documentTitle =
+    [pageTitle, header?.siteName].filter(Boolean).join(' | ') || t('layout.home');
   const nav = useRef<HTMLElement>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
 
@@ -84,14 +86,14 @@ export function SiteLayout({
                     to={pagePath(locale, aboutSlug[locale])}
                     state={contentNavigation}
                   >
-                    <span>{copy.about}</span>
+                    <span>{t('layout.about')}</span>
                   </Link>
                   <Link
                     className="btn btn-epic text-uppercase px-4"
                     to={pagePath(locale, contactSlug[locale])}
                     state={contentNavigation}
                   >
-                    <span>{copy.contact}</span>
+                    <span>{t('layout.contact')}</span>
                   </Link>
                 </div>
               </Col>
@@ -108,7 +110,7 @@ export function SiteLayout({
         <button
           type="button"
           className="rounded-circle"
-          aria-label={copy.theme}
+          aria-label={t('layout.theme')}
           aria-pressed={theme === 'light'}
           onClick={toggleTheme}
         >
@@ -120,19 +122,19 @@ export function SiteLayout({
           as="button"
           type="button"
           className="rounded-circle"
-          aria-label={copy.language}
+          aria-label={t('layout.language')}
         >
           {locale.toUpperCase()}
         </Dropdown.Toggle>
         <Dropdown.Menu as="ul">
           <li>
             <Dropdown.Item as={Link} to="/en" lang="en" active={locale === 'en'}>
-              English
+              {t('layout.languages.en')}
             </Dropdown.Item>
           </li>
           <li>
             <Dropdown.Item as={Link} to="/pl" lang="pl" active={locale === 'pl'}>
-              Polski
+              {t('layout.languages.pl')}
             </Dropdown.Item>
           </li>
         </Dropdown.Menu>
@@ -143,7 +145,7 @@ export function SiteLayout({
         sticky="top"
         expand="md"
         className="py-3"
-        aria-label={copy.navigation}
+        aria-label={t('layout.navigation')}
       >
         <Container className="justify-content-center">
           {navigation.data ? (
@@ -177,7 +179,7 @@ export function SiteLayout({
         <div className="bg-overlay" />
         <Container className="position-relative z-2">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-            <Link to={pagePath(locale)} className="text-accent fs-4" aria-label={copy.home}>
+            <Link to={pagePath(locale)} className="text-accent fs-4" aria-label={t('layout.home')}>
               <span className="logo" style={{ maskImage: `url("${logo}")` }} />
             </Link>
             <div className="text-center text-muted-custom small text-uppercase tracking-wider">
@@ -191,7 +193,7 @@ export function SiteLayout({
         <button
           type="button"
           className={canScrollUp ? 'active rounded-circle' : 'rounded-circle'}
-          aria-label={copy.top}
+          aria-label={t('layout.scrollToTop')}
           tabIndex={canScrollUp ? 0 : -1}
           aria-hidden={!canScrollUp}
           onClick={() => window.scrollTo({ top: 0 })}

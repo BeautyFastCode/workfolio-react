@@ -10,6 +10,8 @@ Skopiuj `.env.example` do `.env` i ustaw `VITE_BACKEND_URL` na adres backendu z 
 
 Hooki i modele generuje Orval. Adres schematu można ustawić przez `OPENAPI_URL`. Uruchom `npm run api:generate` lub `npm run api:generate:local` dla zaufanego backendu lokalnego z certyfikatem self-signed.
 
+Teksty interfejsu PL i EN są w `src/shared/i18n/pl.json` i `src/shared/i18n/en.json`. i18next wybiera język na podstawie trasy. Treści portfolio dostarcza API.
+
 ## Weryfikacja
 
 - `npm test` uruchamia testy Vitest.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap';
 import { useForm } from 'react-hook-form';
 import {
@@ -13,43 +14,6 @@ import type { Locale } from '../../shared/lib/locale';
 import { DataLoadingPlaceholder } from '../../shared/components/DataLoadingPlaceholder';
 import { contactFields, normalizeContact, validateContactField } from './contact-validation';
 import type { ContactField } from './contact-validation';
-
-const copy = {
-  en: {
-    fullName: ['Full name', 'Enter your full name'],
-    email: ['Email address', 'Enter your email address'],
-    subject: ['Subject', 'Enter the message subject'],
-    message: ['Message', 'Enter your message'],
-    submit: 'Send message',
-    pending: 'Sending…',
-    success: 'Thank you for your message. I will contact you as soon as possible.',
-    failure: 'Could not send the message. Please try again.',
-    limited: 'Too many attempts. Try again in a moment.',
-    validation: {
-      required: 'This field is required.',
-      short: 'This value is too short.',
-      long: 'This value is too long.',
-      email: 'Enter a valid email address.',
-    },
-  },
-  pl: {
-    fullName: ['Imię i nazwisko', 'Wpisz imię i nazwisko'],
-    email: ['Adres e-mail', 'Wpisz adres e-mail'],
-    subject: ['Temat', 'Wpisz temat wiadomości'],
-    message: ['Wiadomość', 'Wpisz treść wiadomości'],
-    submit: 'Wyślij wiadomość',
-    pending: 'Wysyłanie…',
-    success: 'Dziękujemy za wiadomość. Skontaktuję się z Tobą tak szybko, jak to możliwe.',
-    failure: 'Nie udało się wysłać wiadomości. Spróbuj ponownie.',
-    limited: 'Zbyt wiele prób. Spróbuj ponownie za chwilę.',
-    validation: {
-      required: 'To pole jest wymagane.',
-      short: 'Ta wartość jest za krótka.',
-      long: 'Ta wartość jest za długa.',
-      email: 'Wpisz poprawny adres e-mail.',
-    },
-  },
-};
 
 type ContactLinksProps = {
   locale: Locale;
@@ -83,7 +47,7 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ locale }: ContactFormProps) {
-  const text = copy[locale];
+  const { t } = useTranslation('translation', { lng: locale });
   const [message, setMessage] = useState('');
   const [retryDelay, setRetryDelay] = useState(0);
   const success = useRef<HTMLDivElement>(null);
@@ -146,10 +110,10 @@ export function ContactForm({ locale }: ContactFormProps) {
         const seconds = Number(error.headers.get('Retry-After'));
         if (Number.isFinite(seconds) && seconds > 0)
           setRetryDelay(Math.min(seconds * 1000, 2_147_483_647));
-        setMessage(text.limited);
+        setMessage(t('contact.limited'));
         return;
       }
-      setMessage(text.failure);
+      setMessage(t('contact.failure'));
     } finally {
       sending.current = false;
     }
@@ -160,7 +124,7 @@ export function ContactForm({ locale }: ContactFormProps) {
       <Card.Body className="p-4 p-md-5">
         {mutation.isSuccess ? (
           <div ref={success} tabIndex={-1} role="status" className="alert alert-success">
-            {text.success}
+            {t('contact.success')}
           </div>
         ) : (
           <Form
@@ -173,7 +137,7 @@ export function ContactForm({ locale }: ContactFormProps) {
               const errorId = `contact-${field}-error`;
               return (
                 <Form.Group controlId={`contact-${field}`} className="mb-3" key={field}>
-                  <Form.Label>{text[field][0]}</Form.Label>
+                  <Form.Label>{t(`contact.fields.${field}.label`)}</Form.Label>
                   <Form.Control
                     as={field === 'message' ? 'textarea' : 'input'}
                     type={field === 'email' ? 'email' : 'text'}
@@ -182,14 +146,14 @@ export function ContactForm({ locale }: ContactFormProps) {
                       field === 'fullName' ? 'name' : field === 'email' ? 'email' : undefined
                     }
                     required
-                    placeholder={text[field][1]}
+                    placeholder={t(`contact.fields.${field}.placeholder`)}
                     isInvalid={Boolean(errors[field])}
                     aria-invalid={Boolean(errors[field])}
                     aria-describedby={errors[field] ? errorId : undefined}
                     {...register(field, {
                       validate: (value) => {
                         const issue = validateContactField(field, value);
-                        return issue ? text.validation[issue] : true;
+                        return issue ? t(`contact.validation.${issue}`) : true;
                       },
                     })}
                   />
@@ -207,7 +171,7 @@ export function ContactForm({ locale }: ContactFormProps) {
               className="text-uppercase w-100"
               disabled={isSubmitting || Boolean(retryDelay)}
             >
-              {isSubmitting ? text.pending : text.submit}
+              {isSubmitting ? t('contact.pending') : t('contact.submit')}
             </Button>
           </Form>
         )}

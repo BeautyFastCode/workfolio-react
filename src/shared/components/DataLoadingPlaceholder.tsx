@@ -1,5 +1,5 @@
 import { Alert, Button, Spinner } from 'react-bootstrap';
-import { labels } from '../lib/locale';
+import { useTranslation } from 'react-i18next';
 import type { Locale } from '../lib/locale';
 
 type DataLoadingPlaceholderProps = {
@@ -8,23 +8,23 @@ type DataLoadingPlaceholderProps = {
 };
 
 export function DataLoadingPlaceholder({ locale, query }: DataLoadingPlaceholderProps) {
-  const copy = labels[locale];
+  const { t } = useTranslation('translation', { lng: locale });
   if (query.isPending) {
     return (
       <p role="status">
-        <Spinner as="span" size="sm" animation="border" /> {copy.loading}
+        <Spinner as="span" size="sm" animation="border" /> {t('data.loading')}
       </p>
     );
   }
   if (query.isError) {
     return (
       <Alert variant="danger">
-        {copy.error}{' '}
+        {t('data.error')}{' '}
         <Button size="sm" variant="outline-danger" onClick={() => void query.refetch()}>
-          {copy.retry}
+          {t('data.retry')}
         </Button>
       </Alert>
     );
   }
-  return <p>{copy.empty}</p>;
+  return <p>{t('data.empty')}</p>;
 }
