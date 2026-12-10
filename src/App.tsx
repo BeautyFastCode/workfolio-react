@@ -4,6 +4,8 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import { Button } from "react-bootstrap"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faUser, faSave } from '@fortawesome/free-solid-svg-icons';
 
 function App() {
   const [count, setCount] = useState(0)
@@ -18,6 +20,13 @@ function App() {
 
         <Button variant="secondary">
           Testowy przycisk 3, to jest to
+        </Button>
+
+        <FontAwesomeIcon icon={faUser} />
+
+        <Button variant="primary">
+          <FontAwesomeIcon icon={faSave} className="me-2" />
+          Zapisz
         </Button>
 
         <div className="hero">
