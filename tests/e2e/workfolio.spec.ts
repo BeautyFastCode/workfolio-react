@@ -123,6 +123,18 @@ test('routes, restores the theme after reload and switches language', async ({ p
   await expect(page.getByText('To pole jest wymagane.').first()).toBeVisible();
 });
 
+test('navigates from the header and returns to the top or home', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/en');
+  await page.getByRole('banner').getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL(/\/en\/contact$/);
+  await expect(page.getByRole('main')).toBeFocused();
+  await page.getByRole('button', { name: 'Scroll to top' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Home page' }).click();
+  await expect(page).toHaveURL(/\/en$/);
+});
+
 test('loads a direct link, expands technologies and renders an API 404', async ({ page }) => {
   await mockApi(page);
   await page.goto('/en/technologies');

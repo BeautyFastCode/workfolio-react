@@ -18,7 +18,7 @@ import {
 } from '../api/generated';
 import { ContactCta } from '../features/call-to-action/ContactCta';
 import { PageContent } from '../features/content/PageContent';
-import { SiteLayout } from '../features/content/SiteLayout';
+import { SiteLayout } from './layout/SiteLayout';
 import { Statistics } from '../features/portfolio/statistics/Statistics';
 import { ApiError, readQuery } from '../shared/lib/api-response';
 import { isLocale, pagePath } from '../shared/lib/locale';
