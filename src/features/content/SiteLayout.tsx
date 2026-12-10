@@ -15,12 +15,20 @@ import type { Theme } from '../../shared/lib/theme';
 type SiteLayoutProps = {
   locale: Locale;
   activeSlug?: string;
+  pageTitle?: string;
   theme: Theme;
   toggleTheme: () => void;
   children: React.ReactNode;
 };
 
-export function SiteLayout({ locale, activeSlug, theme, toggleTheme, children }: SiteLayoutProps) {
+export function SiteLayout({
+  locale,
+  activeSlug,
+  pageTitle,
+  theme,
+  toggleTheme,
+  children,
+}: SiteLayoutProps) {
   const layout = useGetLayout(locale, {
     query: readQuery((options) => getLayout(locale, options)),
   });
@@ -30,6 +38,7 @@ export function SiteLayout({ locale, activeSlug, theme, toggleTheme, children }:
   const header = layout.data?.data.header;
   const footer = layout.data?.data.footer;
   const copy = labels[locale];
+  const documentTitle = [pageTitle, header?.siteName].filter(Boolean).join(' | ') || copy.home;
   const nav = useRef<HTMLElement>(null);
   const [canScrollUp, setCanScrollUp] = useState(false);
 
@@ -56,6 +65,7 @@ export function SiteLayout({ locale, activeSlug, theme, toggleTheme, children }:
 
   return (
     <>
+      <title>{documentTitle}</title>
       <header className="position-relative overflow-hidden d-flex align-items-center py-5">
         <div className="bg-overlay" />
         <Container className="position-relative z-2 py-4">

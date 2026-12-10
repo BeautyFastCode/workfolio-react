@@ -33,16 +33,19 @@ type NotFoundProps = {
 
 function NotFound({ locale }: NotFoundProps) {
   const copy = labels[locale];
+  const heading = locale === 'pl' ? 'Nie znaleziono strony' : 'Not Found';
+
   useLayoutEffect(() => {
-    document.title = '404 | bogumil.dev';
     document.documentElement.lang = locale;
   }, [locale]);
+
   return (
     <main className="container">
+      <title>{`404 | ${heading}`}</title>
       <div className="row min-vh-100 align-items-center justify-content-center">
         <div className="col-md-8 col-lg-6 text-center">
           <div className="display-1 text-accent">404</div>
-          <h1 className="mb-3">{locale === 'pl' ? 'Nie znaleziono strony' : 'Not Found'}</h1>
+          <h1 className="mb-3">{heading}</h1>
           <p className="mb-4">{copy.notFound}</p>
           <Link to={pagePath(locale)} className="btn btn-secondary">
             {copy.back}
@@ -76,16 +79,10 @@ function LocalizedPage({ locale, slug, theme, toggleTheme }: LocalizedPageProps)
   const query = slug ? published : home;
   const page = query.data?.data;
   const missing = query.error instanceof ApiError && query.error.status === 404;
-  const title = page?.menuTitle || page?.title;
 
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
-    document.title = missing
-      ? '404 | bogumil.dev'
-      : title
-        ? `${title} | bogumil.dev`
-        : 'bogumil.dev';
-  }, [locale, missing, title]);
+  }, [locale]);
 
   useLayoutEffect(() => {
     if (navigationType === 'POP') return;
@@ -99,6 +96,7 @@ function LocalizedPage({ locale, slug, theme, toggleTheme }: LocalizedPageProps)
     <SiteLayout
       locale={locale}
       activeSlug={slug ?? page?.slug}
+      pageTitle={page?.menuTitle || page?.title}
       theme={theme}
       toggleTheme={toggleTheme}
     >

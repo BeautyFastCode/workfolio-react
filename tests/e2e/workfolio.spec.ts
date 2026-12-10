@@ -85,6 +85,7 @@ test('routes, restores the theme after reload and switches language', async ({ p
   await mockApi(page);
   await page.goto('/');
   await expect(page).toHaveURL(/\/en$/);
+  await expect(page).toHaveTitle('About | portfolio.example.test');
   await expect(
     page.getByRole('navigation').getByRole('link', { name: 'About me' }),
   ).toHaveAttribute('aria-current', 'page');
@@ -95,6 +96,7 @@ test('routes, restores the theme after reload and switches language', async ({ p
   await page.keyboard.press('Enter');
   await page.getByRole('link', { name: 'Polski' }).click();
   await expect(page).toHaveURL(/\/pl$/);
+  await expect(page).toHaveTitle('O mnie | portfolio.example.test');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
   await expect(page.getByRole('heading', { name: 'O mnie', exact: true })).toBeVisible();
 });
@@ -102,6 +104,7 @@ test('routes, restores the theme after reload and switches language', async ({ p
 test('loads a direct link, expands technologies and renders an API 404', async ({ page }) => {
   await mockApi(page);
   await page.goto('/en/technologies');
+  await expect(page).toHaveTitle('Technologies | portfolio.example.test');
   await expect(page.getByText('React', { exact: true })).toBeVisible();
   await expect(page.getByText('PostgreSQL')).toBeHidden();
   await page.getByRole('button', { name: 'Show more' }).click();
@@ -109,6 +112,7 @@ test('loads a direct link, expands technologies and renders an API 404', async (
   await page.getByRole('button', { name: 'Show less' }).click();
   await expect(page.getByText('PostgreSQL')).toBeHidden();
   await page.goto('/en/missing');
+  await expect(page).toHaveTitle('404 | Not Found');
   await expect(page.getByRole('heading', { name: 'Not Found' })).toBeVisible();
   await page.getByRole('link', { name: 'Return to the homepage' }).click();
   await expect(page).toHaveURL(/\/en$/);
