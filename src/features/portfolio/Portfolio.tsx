@@ -12,7 +12,7 @@ import type { PublicTechnologyGroup } from '../../api/models'
 import { readQuery } from '../../shared/api-response'
 import { Icon } from '../../shared/Icon'
 import type { Locale } from '../../shared/locale'
-import { QueryFeedback } from '../../shared/QueryFeedback'
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
 import { ThemedImage } from '../../shared/ThemedImage'
 import type { Theme } from '../../shared/theme'
 
@@ -66,7 +66,7 @@ export function Statistics({ locale }: { locale: Locale }) {
             </div>
           ))
         ) : (
-          <QueryFeedback locale={locale} query={query} />
+          <DataLoadingPlaceholder locale={locale} query={query} />
         )}
       </Container>
     </section>
@@ -77,7 +77,7 @@ export function Tasks({ locale, theme }: { locale: Locale; theme: Theme }) {
   const query = useListTasks(locale, { query: readQuery((options) => listTasks(locale, options)) })
   const items = query.data?.data.items
   const copy = labels[locale]
-  if (!items?.length) return <QueryFeedback locale={locale} query={query} />
+  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />
   return (
     <Row className="g-4 align-items-start mt-4 mb-5">
       {items.map((task, index) => (
@@ -145,7 +145,7 @@ export function Technologies({
   const content = groups?.length ? (
     <TechnologyGroups groups={groups} />
   ) : (
-    <QueryFeedback locale={locale} query={query} />
+    <DataLoadingPlaceholder locale={locale} query={query} />
   )
 
   if (!other)

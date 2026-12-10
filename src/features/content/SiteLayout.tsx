@@ -8,7 +8,7 @@ import { readQuery } from '../../shared/api-response'
 import { Icon } from '../../shared/Icon'
 import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/locale'
 import type { Locale } from '../../shared/locale'
-import { QueryFeedback } from '../../shared/QueryFeedback'
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
 import { ThemedImage } from '../../shared/ThemedImage'
 import type { Theme } from '../../shared/theme'
 
@@ -89,7 +89,7 @@ export function SiteLayout({
               </Col>
             </Row>
           ) : (
-            <QueryFeedback locale={locale} query={layout} />
+            <DataLoadingPlaceholder locale={locale} query={layout} />
           )}
         </Container>
       </header>
@@ -157,7 +157,7 @@ export function SiteLayout({
               )}
             </Nav>
           ) : (
-            <QueryFeedback locale={locale} query={navigation} />
+            <DataLoadingPlaceholder locale={locale} query={navigation} />
           )}
         </Container>
       </Navbar>

@@ -23,7 +23,7 @@ import { ApiError, readQuery } from '../shared/api-response'
 import { isLocale, labels, pagePath } from '../shared/locale'
 import type { Locale } from '../shared/locale'
 import { scrollToContent } from '../shared/navigation'
-import { QueryFeedback } from '../shared/QueryFeedback'
+import { DataLoadingPlaceholder } from '../shared/DataLoadingPlaceholder'
 import { storedTheme } from '../shared/theme'
 import type { Theme } from '../shared/theme'
 
@@ -106,7 +106,7 @@ function LocalizedPage({
           <PageContent key={`${locale}/${page.slug}`} page={page} locale={locale} theme={theme} />
         ) : (
           <Container className="py-5 max-w-800">
-            <QueryFeedback locale={locale} query={query} />
+            <DataLoadingPlaceholder locale={locale} query={query} />
           </Container>
         )}
         <Statistics locale={locale} />

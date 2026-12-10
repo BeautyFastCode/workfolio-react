@@ -2,7 +2,7 @@ import { Alert, Button, Spinner } from 'react-bootstrap'
 import { labels } from './locale'
 import type { Locale } from './locale'
 
-export function QueryFeedback({
+export function DataLoadingPlaceholder({
   locale,
   query,
 }: {

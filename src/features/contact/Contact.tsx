@@ -10,7 +10,7 @@ import {
 import { ApiError, expectStatus, readQuery } from '../../shared/api-response'
 import { Icon } from '../../shared/Icon'
 import type { Locale } from '../../shared/locale'
-import { QueryFeedback } from '../../shared/QueryFeedback'
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
 import { contactFields, normalizeContact, validateContactField } from './contact-validation'
 import type { ContactField } from './contact-validation'
 
@@ -58,7 +58,7 @@ export function ContactLinks({ locale }: { locale: Locale }) {
   const items = query.data?.data.items?.filter(
     ({ href }) => href && /^(https?:\/\/|mailto:|tel:)/i.test(href),
   )
-  if (!items?.length) return <QueryFeedback locale={locale} query={query} />
+  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />
 
   return (
     <Row className="contact-data g-2 mt-3 text-center">
