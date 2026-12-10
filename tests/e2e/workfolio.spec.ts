@@ -3,6 +3,13 @@ import type { Page, Route } from '@playwright/test';
 
 const section = (content: string) => ({ name: content, type: 'section', content });
 
+const contactMessage = {
+  fullName: 'Test Sender',
+  email: 'sender@example.org',
+  subject: 'Test portfolio inquiry',
+  message: 'This is a test message.',
+};
+
 async function mockApi(
   page: Page,
   overrides: Record<string, (route: Route) => Promise<void>> = {},
@@ -17,7 +24,7 @@ async function mockApi(
         slug: about,
         title: pl ? 'O mnie' : 'About me',
         menuTitle: pl ? 'O mnie' : 'About',
-        blocks: [{ type: 'html', name: 'intro', content: '<p>Workfolio biography</p>' }],
+        blocks: [{ type: 'html', name: 'intro', content: '<p>Example biography</p>' }],
       },
       technologies: {
         slug: 'technologies',
@@ -38,8 +45,12 @@ async function mockApi(
     const data: Record<string, object> = {
       home: pages[about],
       layout: {
-        header: { siteName: 'bogumil.dev', title: 'Bogumił Brzeziński', subtitle: 'Developer' },
-        footer: { copyright: 'Workfolio' },
+        header: {
+          siteName: 'portfolio.example.test',
+          title: 'Example Developer',
+          subtitle: 'Developer',
+        },
+        footer: { copyright: 'Example Portfolio' },
       },
       navigation: {
         items: Object.values(pages).map(({ slug, title }) => ({ slug, menuTitle: title })),
@@ -49,7 +60,7 @@ async function mockApi(
         other: [{ name: 'Database', items: [{ name: 'PostgreSQL' }] }],
       },
       statistics: { groups: [{ name: 'Projects', items: [{ name: 'APIs', value: '12' }] }] },
-      'contact-links': { items: [{ name: 'Email', href: 'mailto:local@example.org' }] },
+      'contact-links': { items: [{ name: 'Email', href: 'mailto:portfolio@example.org' }] },
       'cta/random': { message: 'Sample message' },
     };
     if (overrides[endpoint]) return overrides[endpoint](route);
@@ -64,10 +75,10 @@ async function mockApi(
 }
 
 async function fillContact(page: Page) {
-  await page.getByLabel('Full name').fill('Ada Lovelace');
-  await page.getByLabel('Email address').fill('ada@example.org');
-  await page.getByLabel('Subject').fill('Workfolio request');
-  await page.getByLabel('Message', { exact: true }).fill('Please send more details.');
+  await page.getByLabel('Full name').fill(contactMessage.fullName);
+  await page.getByLabel('Email address').fill(contactMessage.email);
+  await page.getByLabel('Subject').fill(contactMessage.subject);
+  await page.getByLabel('Message', { exact: true }).fill(contactMessage.message);
 }
 
 test('routes, restores the theme after reload and switches language', async ({ page }) => {
@@ -132,12 +143,7 @@ test('preserves inputs on 422, 429 and a network failure, then accepts 204', asy
     'contact-messages': async (route) => {
       requests += 1;
       expect(route.request().method()).toBe('POST');
-      expect(route.request().postDataJSON()).toEqual({
-        fullName: 'Ada Lovelace',
-        email: 'ada@example.org',
-        subject: 'Workfolio request',
-        message: 'Please send more details.',
-      });
+      expect(route.request().postDataJSON()).toEqual(contactMessage);
       if (requests === 1)
         return route.fulfill({
           status: 422,
@@ -173,9 +179,7 @@ test('preserves inputs on 422, 429 and a network failure, then accepts 204', asy
   await expect(send).toBeEnabled();
   await send.click();
   await expect(page.getByText('Could not send the message.')).toBeVisible();
-  await expect(page.getByLabel('Message', { exact: true })).toHaveValue(
-    'Please send more details.',
-  );
+  await expect(page.getByLabel('Message', { exact: true })).toHaveValue(contactMessage.message);
   await send.click();
   await expect(page.getByText('Thank you for your message.')).toBeVisible();
   expect(requests).toBe(4);

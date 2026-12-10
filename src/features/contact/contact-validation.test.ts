@@ -13,15 +13,15 @@ it('uses trimmed, Unicode-aware field lengths and checks email', () => {
 it('trims all fields before submitting', () => {
   expect(
     normalizeContact({
-      fullName: ' Ada ',
-      email: ' a@example.org ',
-      subject: ' Hello ',
-      message: ' Hello Workfolio! ',
+      fullName: ' Test Sender ',
+      email: ' sender@example.org ',
+      subject: ' Test subject ',
+      message: ' This is a test message. ',
     }),
   ).toEqual({
-    fullName: 'Ada',
-    email: 'a@example.org',
-    subject: 'Hello',
-    message: 'Hello Workfolio!',
+    fullName: 'Test Sender',
+    email: 'sender@example.org',
+    subject: 'Test subject',
+    message: 'This is a test message.',
   });
 });
