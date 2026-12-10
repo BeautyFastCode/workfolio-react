@@ -152,6 +152,21 @@ test('loads a direct link, expands technologies and renders an API 404', async (
   await expect(page).toHaveURL(/\/en$/);
 });
 
+test('shows a localized 404 for an invalid route', async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/unsupported');
+  await expect(page).toHaveTitle('404 | Not Found');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  await page.goto('/pl/missing/extra');
+  await expect(page).toHaveTitle('404 | Nie znaleziono strony');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+  await expect(page.getByRole('link', { name: 'Wróć do strony głównej' })).toHaveAttribute(
+    'href',
+    '/pl',
+  );
+});
+
 test('renders tasks and statistics from the portfolio API', async ({ page }) => {
   await mockApi(page);
   await page.goto('/en/tasks');
