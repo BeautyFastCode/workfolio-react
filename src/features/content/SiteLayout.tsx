@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
-import { Col, Container, Dropdown, Nav, Navbar, Row } from 'react-bootstrap'
-import { Link } from 'react-router'
-import { getLayout, listNavigation, useGetLayout, useListNavigation } from '../../api/generated'
-import { contentNavigation } from '../../shared/navigation'
-import logo from '../../assets/logo-eye.svg'
-import { readQuery } from '../../shared/api-response'
-import { Icon } from '../../shared/Icon'
-import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/locale'
-import type { Locale } from '../../shared/locale'
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
-import { ThemedImage } from '../../shared/ThemedImage'
-import type { Theme } from '../../shared/theme'
+import { useEffect, useRef, useState } from 'react';
+import { Col, Container, Dropdown, Nav, Navbar, Row } from 'react-bootstrap';
+import { Link } from 'react-router';
+import { getLayout, listNavigation, useGetLayout, useListNavigation } from '../../api/generated';
+import { contentNavigation } from '../../shared/navigation';
+import logo from '../../assets/logo-eye.svg';
+import { readQuery } from '../../shared/api-response';
+import { Icon } from '../../shared/Icon';
+import { aboutSlug, contactSlug, labels, pagePath } from '../../shared/locale';
+import type { Locale } from '../../shared/locale';
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
+import { ThemedImage } from '../../shared/ThemedImage';
+import type { Theme } from '../../shared/theme';
 
 export function SiteLayout({
   locale,
@@ -19,39 +19,44 @@ export function SiteLayout({
   toggleTheme,
   children,
 }: {
-  locale: Locale
-  activeSlug?: string
-  theme: Theme
-  toggleTheme: () => void
-  children: React.ReactNode
+  locale: Locale;
+  activeSlug?: string;
+  theme: Theme;
+  toggleTheme: () => void;
+  children: React.ReactNode;
 }) {
-  const layout = useGetLayout(locale, { query: readQuery((options) => getLayout(locale, options)) })
+  const layout = useGetLayout(locale, {
+    query: readQuery((options) => getLayout(locale, options)),
+  });
   const navigation = useListNavigation(locale, {
     query: readQuery((options) => listNavigation(locale, options)),
-  })
-  const header = layout.data?.data.header
-  const footer = layout.data?.data.footer
-  const copy = labels[locale]
-  const nav = useRef<HTMLElement>(null)
-  const [canScrollUp, setCanScrollUp] = useState(false)
+  });
+  const header = layout.data?.data.header;
+  const footer = layout.data?.data.footer;
+  const copy = labels[locale];
+  const nav = useRef<HTMLElement>(null);
+  const [canScrollUp, setCanScrollUp] = useState(false);
 
   useEffect(() => {
-    const updateScroll = () => setCanScrollUp(window.scrollY >= 250)
-    window.addEventListener('scroll', updateScroll, { passive: true })
-    updateScroll()
-    return () => window.removeEventListener('scroll', updateScroll)
-  }, [])
+    const updateScroll = () => setCanScrollUp(window.scrollY >= 250);
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, []);
 
   useEffect(() => {
-    const element = nav.current
-    if (!element) return
+    const element = nav.current;
+    if (!element) return;
     const update = () =>
-      document.documentElement.style.setProperty('--navigation-height', `${element.offsetHeight}px`)
-    const observer = new ResizeObserver(update)
-    observer.observe(element)
-    update()
-    return () => observer.disconnect()
-  }, [])
+      document.documentElement.style.setProperty(
+        '--navigation-height',
+        `${element.offsetHeight}px`,
+      );
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -189,5 +194,5 @@ export function SiteLayout({
         </button>
       </div>
     </>
-  )
+  );
 }

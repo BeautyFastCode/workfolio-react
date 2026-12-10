@@ -1,16 +1,16 @@
-import { useState } from 'react'
-import { Icon } from './Icon'
-import { imageForTheme, localImageUrl } from './theme'
-import type { Theme } from './theme'
-import type { LayoutImage } from '../api/models'
+import { useState } from 'react';
+import { Icon } from './Icon';
+import { imageForTheme, localImageUrl } from './theme';
+import type { Theme } from './theme';
+import type { LayoutImage } from '../api/models';
 
 export function ThemedImage({ theme, darkUrl, lightUrl, alt }: LayoutImage & { theme: Theme }) {
-  const [failedUrls, setFailedUrls] = useState<string[]>([])
+  const [failedUrls, setFailedUrls] = useState<string[]>([]);
   const image = imageForTheme(
     theme,
     darkUrl && failedUrls.includes(darkUrl) ? null : darkUrl,
     lightUrl && failedUrls.includes(lightUrl) ? null : lightUrl,
-  )
+  );
 
   return (
     <div className="image-x-box">
@@ -38,5 +38,5 @@ export function ThemedImage({ theme, darkUrl, lightUrl, alt }: LayoutImage & { t
         </>
       )}
     </div>
-  )
+  );
 }

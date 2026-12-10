@@ -1,5 +1,5 @@
-import { Fragment, useState } from 'react'
-import { Button, Col, Collapse, Container, Row } from 'react-bootstrap'
+import { Fragment, useState } from 'react';
+import { Button, Col, Collapse, Container, Row } from 'react-bootstrap';
 import {
   listStatistics,
   listTasks,
@@ -7,14 +7,14 @@ import {
   useListStatistics,
   useListTasks,
   useListTechnologies,
-} from '../../api/generated'
-import type { PublicTechnologyGroup } from '../../api/models'
-import { readQuery } from '../../shared/api-response'
-import { Icon } from '../../shared/Icon'
-import type { Locale } from '../../shared/locale'
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
-import { ThemedImage } from '../../shared/ThemedImage'
-import type { Theme } from '../../shared/theme'
+} from '../../api/generated';
+import type { PublicTechnologyGroup } from '../../api/models';
+import { readQuery } from '../../shared/api-response';
+import { Icon } from '../../shared/Icon';
+import type { Locale } from '../../shared/locale';
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
+import { ThemedImage } from '../../shared/ThemedImage';
+import type { Theme } from '../../shared/theme';
 
 const labels = {
   en: {
@@ -31,13 +31,13 @@ const labels = {
     more: 'Pokaż więcej',
     less: 'Pokaż mniej',
   },
-}
+};
 
 export function Statistics({ locale }: { locale: Locale }) {
   const query = useListStatistics(locale, {
     query: readQuery((options) => listStatistics(locale, options)),
-  })
-  const groups = query.data?.data.groups
+  });
+  const groups = query.data?.data.groups;
   return (
     <section className="statistics py-5 bg-tinted-section position-relative">
       <Container className="py-4 max-w-800">
@@ -70,14 +70,14 @@ export function Statistics({ locale }: { locale: Locale }) {
         )}
       </Container>
     </section>
-  )
+  );
 }
 
 export function Tasks({ locale, theme }: { locale: Locale; theme: Theme }) {
-  const query = useListTasks(locale, { query: readQuery((options) => listTasks(locale, options)) })
-  const items = query.data?.data.items
-  const copy = labels[locale]
-  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />
+  const query = useListTasks(locale, { query: readQuery((options) => listTasks(locale, options)) });
+  const items = query.data?.data.items;
+  const copy = labels[locale];
+  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />;
   return (
     <Row className="g-4 align-items-start mt-4 mb-5">
       {items.map((task, index) => (
@@ -103,7 +103,7 @@ export function Tasks({ locale, theme }: { locale: Locale; theme: Theme }) {
         </Fragment>
       ))}
     </Row>
-  )
+  );
 }
 
 function TechnologyGroups({ groups }: { groups: PublicTechnologyGroup[] }) {
@@ -125,7 +125,7 @@ function TechnologyGroups({ groups }: { groups: PublicTechnologyGroup[] }) {
         </Fragment>
       ))}
     </Container>
-  )
+  );
 }
 
 export function Technologies({
@@ -133,20 +133,20 @@ export function Technologies({
   other,
   title,
 }: {
-  locale: Locale
-  other: boolean
-  title?: string
+  locale: Locale;
+  other: boolean;
+  title?: string;
 }) {
   const query = useListTechnologies(locale, {
     query: readQuery((options) => listTechnologies(locale, options)),
-  })
-  const [expanded, setExpanded] = useState(false)
-  const groups = other ? query.data?.data.other : query.data?.data.highlighted
+  });
+  const [expanded, setExpanded] = useState(false);
+  const groups = other ? query.data?.data.other : query.data?.data.highlighted;
   const content = groups?.length ? (
     <TechnologyGroups groups={groups} />
   ) : (
     <DataLoadingPlaceholder locale={locale} query={query} />
-  )
+  );
 
   if (!other)
     return (
@@ -154,7 +154,7 @@ export function Technologies({
         {title && <h3 className="mt-5 mb-2">{title}</h3>}
         {content}
       </>
-    )
+    );
 
   return (
     <>
@@ -181,5 +181,5 @@ export function Technologies({
         </div>
       </Collapse>
     </>
-  )
+  );
 }

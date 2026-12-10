@@ -1,18 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
-import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap'
-import { useForm } from 'react-hook-form'
+import { useEffect, useRef, useState } from 'react';
+import { Alert, Button, Card, Col, Form, Row } from 'react-bootstrap';
+import { useForm } from 'react-hook-form';
 import {
   listContactLinks,
   submitContactMessage,
   useListContactLinks,
   useSubmitContactMessage,
-} from '../../api/generated'
-import { ApiError, expectStatus, readQuery } from '../../shared/api-response'
-import { Icon } from '../../shared/Icon'
-import type { Locale } from '../../shared/locale'
-import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder'
-import { contactFields, normalizeContact, validateContactField } from './contact-validation'
-import type { ContactField } from './contact-validation'
+} from '../../api/generated';
+import { ApiError, expectStatus, readQuery } from '../../shared/api-response';
+import { Icon } from '../../shared/Icon';
+import type { Locale } from '../../shared/locale';
+import { DataLoadingPlaceholder } from '../../shared/DataLoadingPlaceholder';
+import { contactFields, normalizeContact, validateContactField } from './contact-validation';
+import type { ContactField } from './contact-validation';
 
 const copy = {
   en: {
@@ -49,16 +49,16 @@ const copy = {
       email: 'Wpisz poprawny adres e-mail.',
     },
   },
-}
+};
 
 export function ContactLinks({ locale }: { locale: Locale }) {
   const query = useListContactLinks(locale, {
     query: readQuery((options) => listContactLinks(locale, options)),
-  })
+  });
   const items = query.data?.data.items?.filter(
     ({ href }) => href && /^(https?:\/\/|mailto:|tel:)/i.test(href),
-  )
-  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />
+  );
+  if (!items?.length) return <DataLoadingPlaceholder locale={locale} query={query} />;
 
   return (
     <Row className="contact-data g-2 mt-3 text-center">
@@ -71,15 +71,15 @@ export function ContactLinks({ locale }: { locale: Locale }) {
         </Col>
       ))}
     </Row>
-  )
+  );
 }
 
 export function ContactForm({ locale }: { locale: Locale }) {
-  const text = copy[locale]
-  const [message, setMessage] = useState('')
-  const [retryDelay, setRetryDelay] = useState(0)
-  const success = useRef<HTMLDivElement>(null)
-  const sending = useRef(false)
+  const text = copy[locale];
+  const [message, setMessage] = useState('');
+  const [retryDelay, setRetryDelay] = useState(0);
+  const success = useRef<HTMLDivElement>(null);
+  const sending = useRef(false);
   const {
     register,
     handleSubmit,
@@ -89,7 +89,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     formState: { errors, isSubmitting },
   } = useForm<Record<ContactField, string>>({
     defaultValues: { fullName: '', email: '', subject: '', message: '' },
-  })
+  });
   const mutation = useSubmitContactMessage<Error>({
     mutation: {
       retry: false,
@@ -101,51 +101,51 @@ export function ContactForm({ locale }: { locale: Locale }) {
           204,
         ),
     },
-  })
+  });
 
   useEffect(() => {
-    if (!retryDelay) return
-    const timeout = window.setTimeout(() => setRetryDelay(0), retryDelay)
-    return () => window.clearTimeout(timeout)
-  }, [retryDelay])
+    if (!retryDelay) return;
+    const timeout = window.setTimeout(() => setRetryDelay(0), retryDelay);
+    return () => window.clearTimeout(timeout);
+  }, [retryDelay]);
 
   useEffect(() => {
-    if (mutation.isSuccess) success.current?.focus()
-  }, [mutation.isSuccess])
+    if (mutation.isSuccess) success.current?.focus();
+  }, [mutation.isSuccess]);
 
   const send = async (values: Record<ContactField, string>) => {
-    if (sending.current || retryDelay) return
-    sending.current = true
-    setMessage('')
-    clearErrors()
+    if (sending.current || retryDelay) return;
+    sending.current = true;
+    setMessage('');
+    clearErrors();
     try {
-      await mutation.mutateAsync({ locale, data: normalizeContact(values) })
+      await mutation.mutateAsync({ locale, data: normalizeContact(values) });
     } catch (error) {
       if (error instanceof ApiError && error.status === 422) {
-        let firstField: ContactField | undefined
+        let firstField: ContactField | undefined;
         for (const violation of error.problem?.violations ?? []) {
-          const field = contactFields.find((name) => name === violation.propertyPath)
-          if (!field) continue
-          setError(field, { type: 'server', message: violation.message })
-          firstField ??= field
+          const field = contactFields.find((name) => name === violation.propertyPath);
+          if (!field) continue;
+          setError(field, { type: 'server', message: violation.message });
+          firstField ??= field;
         }
         if (firstField) {
-          setFocus(firstField)
-          return
+          setFocus(firstField);
+          return;
         }
       }
       if (error instanceof ApiError && error.status === 429) {
-        const seconds = Number(error.headers.get('Retry-After'))
+        const seconds = Number(error.headers.get('Retry-After'));
         if (Number.isFinite(seconds) && seconds > 0)
-          setRetryDelay(Math.min(seconds * 1000, 2_147_483_647))
-        setMessage(text.limited)
-        return
+          setRetryDelay(Math.min(seconds * 1000, 2_147_483_647));
+        setMessage(text.limited);
+        return;
       }
-      setMessage(text.failure)
+      setMessage(text.failure);
     } finally {
-      sending.current = false
+      sending.current = false;
     }
-  }
+  };
 
   return (
     <Card className="contact-form mt-5 text-start">
@@ -162,7 +162,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
           >
             {message && <Alert variant="danger">{message}</Alert>}
             {contactFields.map((field) => {
-              const errorId = `contact-${field}-error`
+              const errorId = `contact-${field}-error`;
               return (
                 <Form.Group controlId={`contact-${field}`} className="mb-3" key={field}>
                   <Form.Label>{text[field][0]}</Form.Label>
@@ -180,8 +180,8 @@ export function ContactForm({ locale }: { locale: Locale }) {
                     aria-describedby={errors[field] ? errorId : undefined}
                     {...register(field, {
                       validate: (value) => {
-                        const issue = validateContactField(field, value)
-                        return issue ? text.validation[issue] : true
+                        const issue = validateContactField(field, value);
+                        return issue ? text.validation[issue] : true;
                       },
                     })}
                   />
@@ -191,7 +191,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
                     </Form.Control.Feedback>
                   )}
                 </Form.Group>
-              )
+              );
             })}
             <Button
               type="submit"
@@ -205,5 +205,5 @@ export function ContactForm({ locale }: { locale: Locale }) {
         )}
       </Card.Body>
     </Card>
-  )
+  );
 }

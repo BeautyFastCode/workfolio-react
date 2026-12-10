@@ -1,14 +1,14 @@
-import { expect, it } from 'vitest'
-import { normalizeContact, validateContactField } from './contact-validation'
+import { expect, it } from 'vitest';
+import { normalizeContact, validateContactField } from './contact-validation';
 
 it('uses trimmed, Unicode-aware field lengths and checks email', () => {
-  expect(validateContactField('fullName', '   ')).toBe('required')
-  expect(validateContactField('fullName', ' 🐈 ')).toBe('short')
-  expect(validateContactField('subject', 'ż'.repeat(200))).toBeUndefined()
-  expect(validateContactField('subject', 'a'.repeat(201))).toBe('long')
-  expect(validateContactField('email', 'name@')).toBe('email')
-  expect(validateContactField('message', 'a'.repeat(9))).toBe('short')
-})
+  expect(validateContactField('fullName', '   ')).toBe('required');
+  expect(validateContactField('fullName', ' 🐈 ')).toBe('short');
+  expect(validateContactField('subject', 'ż'.repeat(200))).toBeUndefined();
+  expect(validateContactField('subject', 'a'.repeat(201))).toBe('long');
+  expect(validateContactField('email', 'name@')).toBe('email');
+  expect(validateContactField('message', 'a'.repeat(9))).toBe('short');
+});
 
 it('trims all fields before submitting', () => {
   expect(
@@ -23,5 +23,5 @@ it('trims all fields before submitting', () => {
     email: 'a@example.org',
     subject: 'Hello',
     message: 'Hello Workfolio!',
-  })
-})
+  });
+});

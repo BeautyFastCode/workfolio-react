@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from 'react'
-import { Container } from 'react-bootstrap'
+import { useLayoutEffect, useState } from 'react';
+import { Container } from 'react-bootstrap';
 import {
   Link,
   Navigate,
@@ -8,31 +8,31 @@ import {
   useLocation,
   useNavigationType,
   useParams,
-} from 'react-router'
+} from 'react-router';
 import {
   getHomepage,
   getPublishedPage,
   useGetHomepage,
   useGetPublishedPage,
-} from '../api/generated'
-import { ContactCta } from '../features/call-to-action/ContactCta'
-import { PageContent } from '../features/content/PageContent'
-import { SiteLayout } from '../features/content/SiteLayout'
-import { Statistics } from '../features/portfolio/Portfolio'
-import { ApiError, readQuery } from '../shared/api-response'
-import { isLocale, labels, pagePath } from '../shared/locale'
-import type { Locale } from '../shared/locale'
-import { scrollToContent } from '../shared/navigation'
-import { DataLoadingPlaceholder } from '../shared/DataLoadingPlaceholder'
-import { storedTheme } from '../shared/theme'
-import type { Theme } from '../shared/theme'
+} from '../api/generated';
+import { ContactCta } from '../features/call-to-action/ContactCta';
+import { PageContent } from '../features/content/PageContent';
+import { SiteLayout } from '../features/content/SiteLayout';
+import { Statistics } from '../features/portfolio/Portfolio';
+import { ApiError, readQuery } from '../shared/api-response';
+import { isLocale, labels, pagePath } from '../shared/locale';
+import type { Locale } from '../shared/locale';
+import { scrollToContent } from '../shared/navigation';
+import { DataLoadingPlaceholder } from '../shared/DataLoadingPlaceholder';
+import { storedTheme } from '../shared/theme';
+import type { Theme } from '../shared/theme';
 
 function NotFound({ locale }: { locale: Locale }) {
-  const copy = labels[locale]
+  const copy = labels[locale];
   useLayoutEffect(() => {
-    document.title = '404 | bogumil.dev'
-    document.documentElement.lang = locale
-  }, [locale])
+    document.title = '404 | bogumil.dev';
+    document.documentElement.lang = locale;
+  }, [locale]);
   return (
     <main className="container">
       <div className="row min-vh-100 align-items-center justify-content-center">
@@ -46,53 +46,50 @@ function NotFound({ locale }: { locale: Locale }) {
         </div>
       </div>
     </main>
-  )
+  );
 }
 
-function LocalizedPage({
-  locale,
-  slug,
-  theme,
-  toggleTheme,
-}: {
-  locale: Locale
-  slug?: string
-  theme: Theme
-  toggleTheme: () => void
-}) {
-  const location = useLocation()
-  const navigationType = useNavigationType()
-  const encodedSlug = encodeURIComponent(slug ?? '')
+type LocalizedPageProps = {
+  locale: Locale;
+  slug?: string;
+  theme: Theme;
+  toggleTheme: () => void;
+};
+
+function LocalizedPage({ locale, slug, theme, toggleTheme }: LocalizedPageProps) {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const encodedSlug = encodeURIComponent(slug ?? '');
   const home = useGetHomepage(locale, {
     query: { ...readQuery((options) => getHomepage(locale, options)), enabled: !slug },
-  })
+  });
   const published = useGetPublishedPage(locale, encodedSlug, {
     query: {
       ...readQuery((options) => getPublishedPage(locale, encodedSlug, options)),
       enabled: Boolean(slug),
     },
-  })
-  const query = slug ? published : home
-  const page = query.data?.data
-  const missing = query.error instanceof ApiError && query.error.status === 404
-  const title = page?.menuTitle || page?.title
+  });
+  const query = slug ? published : home;
+  const page = query.data?.data;
+  const missing = query.error instanceof ApiError && query.error.status === 404;
+  const title = page?.menuTitle || page?.title;
 
   useLayoutEffect(() => {
-    document.documentElement.lang = locale
+    document.documentElement.lang = locale;
     document.title = missing
       ? '404 | bogumil.dev'
       : title
         ? `${title} | bogumil.dev`
-        : 'bogumil.dev'
-  }, [locale, missing, title])
+        : 'bogumil.dev';
+  }, [locale, missing, title]);
 
   useLayoutEffect(() => {
-    if (navigationType === 'POP') return
-    if (location.state?.scrollToContent && !missing) scrollToContent()
-    else window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [location.key, location.state, navigationType, missing])
+    if (navigationType === 'POP') return;
+    if (location.state?.scrollToContent && !missing) scrollToContent();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.key, location.state, navigationType, missing]);
 
-  if (missing) return <NotFound locale={locale} />
+  if (missing) return <NotFound locale={locale} />;
 
   return (
     <SiteLayout
@@ -113,34 +110,34 @@ function LocalizedPage({
         <ContactCta locale={locale} />
       </main>
     </SiteLayout>
-  )
+  );
 }
 
 function PageRoute({ theme, toggleTheme }: { theme: Theme; toggleTheme: () => void }) {
-  const { locale, slug, '*': rest } = useParams()
-  if (!isLocale(locale)) return <NotFound locale="en" />
-  if (rest) return <NotFound locale={locale} />
-  return <LocalizedPage locale={locale} slug={slug} theme={theme} toggleTheme={toggleTheme} />
+  const { locale, slug, '*': rest } = useParams();
+  if (!isLocale(locale)) return <NotFound locale="en" />;
+  if (rest) return <NotFound locale={locale} />;
+  return <LocalizedPage locale={locale} slug={slug} theme={theme} toggleTheme={toggleTheme} />;
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(storedTheme)
+  const [theme, setTheme] = useState(storedTheme);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.bsTheme = theme
+    document.documentElement.dataset.bsTheme = theme;
     try {
-      localStorage.setItem('theme', theme)
+      localStorage.setItem('theme', theme);
     } catch {
       // The current theme still works when storage is disabled.
     }
-  }, [theme])
+  }, [theme]);
 
   const page = (
     <PageRoute
       theme={theme}
       toggleTheme={() => setTheme((value) => (value === 'dark' ? 'light' : 'dark'))}
     />
-  )
+  );
 
   return (
     <Routes>
@@ -148,5 +145,5 @@ export default function App() {
       <Route path="/:locale/:slug?" element={page} />
       <Route path="/:locale/*" element={page} />
     </Routes>
-  )
+  );
 }

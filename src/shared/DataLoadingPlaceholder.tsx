@@ -1,21 +1,21 @@
-import { Alert, Button, Spinner } from 'react-bootstrap'
-import { labels } from './locale'
-import type { Locale } from './locale'
+import { Alert, Button, Spinner } from 'react-bootstrap';
+import { labels } from './locale';
+import type { Locale } from './locale';
 
 export function DataLoadingPlaceholder({
   locale,
   query,
 }: {
-  locale: Locale
-  query: { isPending: boolean; isError: boolean; refetch: () => unknown }
+  locale: Locale;
+  query: { isPending: boolean; isError: boolean; refetch: () => unknown };
 }) {
-  const copy = labels[locale]
+  const copy = labels[locale];
   if (query.isPending) {
     return (
       <p role="status">
         <Spinner as="span" size="sm" animation="border" /> {copy.loading}
       </p>
-    )
+    );
   }
   if (query.isError) {
     return (
@@ -25,7 +25,7 @@ export function DataLoadingPlaceholder({
           {copy.retry}
         </Button>
       </Alert>
-    )
+    );
   }
-  return <p>{copy.empty}</p>
+  return <p>{copy.empty}</p>;
 }

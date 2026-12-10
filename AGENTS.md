@@ -17,7 +17,7 @@
 
 ## Coding Style & Naming Conventions
 
-Use two-space indentation, PascalCase for React components such as `App`, and camelCase for functions and variables such as `setCount`. Use `.tsx` for JSX and `.ts` for TypeScript without JSX. Follow `src/main.tsx` for new app files by using single quotes and omitting statement semicolons. Use ESLint for checks and keep formatting changes scoped to your edit.
+Use two-space indentation, PascalCase for React components such as `App`, and camelCase for functions and variables such as `setCount`. Use `.tsx` for JSX and `.ts` for TypeScript without JSX. Follow `src/main.tsx` for new app files by using single quotes and ending statements with semicolons. Use ESLint for checks and keep formatting changes scoped to your edit.
 
 ## Testing Guidelines
 

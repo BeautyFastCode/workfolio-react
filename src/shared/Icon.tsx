@@ -1,5 +1,5 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import {
   faBitbucket,
   faBootstrap,
@@ -14,8 +14,8 @@ import {
   faReact,
   faSymfony,
   faVuejs,
-} from '@fortawesome/free-brands-svg-icons'
-import { faFaceSmile } from '@fortawesome/free-regular-svg-icons'
+} from '@fortawesome/free-brands-svg-icons';
+import { faFaceSmile } from '@fortawesome/free-regular-svg-icons';
 import {
   faArrowTrendUp,
   faAward,
@@ -70,14 +70,14 @@ import {
   faUsers,
   faWandMagicSparkles,
   faWarehouse,
-} from '@fortawesome/free-solid-svg-icons'
+} from '@fortawesome/free-solid-svg-icons';
 
 const prefixes: Partial<Record<IconDefinition['prefix'], string>> = {
   fas: 'fa-solid',
   far: 'fa-regular',
   fab: 'fa-brands',
-}
-const icons = new Map<string, IconDefinition>()
+};
+const icons = new Map<string, IconDefinition>();
 for (const icon of [
   faBitbucket,
   faBootstrap,
@@ -147,14 +147,14 @@ for (const icon of [
   faWandMagicSparkles,
   faWarehouse,
 ]) {
-  const prefix = prefixes[icon.prefix]
-  icons.set(`${prefix} fa-${icon.iconName}`, icon)
+  const prefix = prefixes[icon.prefix];
+  icons.set(`${prefix} fa-${icon.iconName}`, icon);
   for (const alias of icon.icon[2]) {
-    if (typeof alias === 'string') icons.set(`${prefix} fa-${alias}`, icon)
+    if (typeof alias === 'string') icons.set(`${prefix} fa-${alias}`, icon);
   }
 }
 
 export function Icon({ name, className }: { name?: string | null; className?: string }) {
-  const icon = name && icons.get(name.trim().replace(/\s+/g, ' '))
-  return icon ? <FontAwesomeIcon icon={icon} className={className} aria-hidden="true" /> : null
+  const icon = name && icons.get(name.trim().replace(/\s+/g, ' '));
+  return icon ? <FontAwesomeIcon icon={icon} className={className} aria-hidden="true" /> : null;
 }

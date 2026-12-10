@@ -1,12 +1,12 @@
-import { Container } from 'react-bootstrap'
-import { Link } from 'react-router'
-import { getRandomCta, useGetRandomCta } from '../../api/generated'
-import { contentNavigation } from '../../shared/navigation'
-import { readQuery } from '../../shared/api-response'
-import { contactSlug, labels, pagePath } from '../../shared/locale'
-import type { Locale } from '../../shared/locale'
+import { Container } from 'react-bootstrap';
+import { Link } from 'react-router';
+import { getRandomCta, useGetRandomCta } from '../../api/generated';
+import { contentNavigation } from '../../shared/navigation';
+import { readQuery } from '../../shared/api-response';
+import { contactSlug, labels, pagePath } from '../../shared/locale';
+import type { Locale } from '../../shared/locale';
 
-const defaultMessage = { en: 'Please feel free to contact me.', pl: 'Zapraszam do kontaktu.' }
+const defaultMessage = { en: 'Please feel free to contact me.', pl: 'Zapraszam do kontaktu.' };
 
 export function ContactCta({ locale }: { locale: Locale }) {
   const query = useGetRandomCta(locale, {
@@ -16,7 +16,7 @@ export function ContactCta({ locale }: { locale: Locale }) {
       refetchIntervalInBackground: false,
       retry: false,
     },
-  })
+  });
 
   return (
     <section className="contact-cta py-5 text-center">
@@ -33,5 +33,5 @@ export function ContactCta({ locale }: { locale: Locale }) {
         </Link>
       </Container>
     </section>
-  )
+  );
 }

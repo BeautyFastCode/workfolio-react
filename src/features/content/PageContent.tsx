@@ -1,20 +1,20 @@
-import { Container } from 'react-bootstrap'
-import type { PublishedPageResource } from '../../api/models'
-import { ContactForm, ContactLinks } from '../contact/Contact'
-import { Tasks, Technologies } from '../portfolio/Portfolio'
-import type { Locale } from '../../shared/locale'
-import type { Theme } from '../../shared/theme'
+import { Container } from 'react-bootstrap';
+import type { PublishedPageResource } from '../../api/models';
+import { ContactForm, ContactLinks } from '../contact/Contact';
+import { Tasks, Technologies } from '../portfolio/Portfolio';
+import type { Locale } from '../../shared/locale';
+import type { Theme } from '../../shared/theme';
 
 export function PageContent({
   page,
   locale,
   theme,
 }: {
-  page: PublishedPageResource
-  locale: Locale
-  theme: Theme
+  page: PublishedPageResource;
+  locale: Locale;
+  theme: Theme;
 }) {
-  const blocks = page.blocks ?? []
+  const blocks = page.blocks ?? [];
 
   return (
     <article className="py-5">
@@ -22,24 +22,24 @@ export function PageContent({
         <h2 className="display-6 text-uppercase mb-4">{page.title}</h2>
         <div className="text-start mt-3">
           {blocks.map((block, index) => {
-            const key = `${block.name}-${index}`
-            if (!block.content) return null
+            const key = `${block.name}-${index}`;
+            if (!block.content) return null;
             if (block.type === 'html') {
-              return <div key={key} dangerouslySetInnerHTML={{ __html: block.content }} />
+              return <div key={key} dangerouslySetInnerHTML={{ __html: block.content }} />;
             }
             if (block.type === 'section') {
               switch (block.content) {
                 case 'tasks':
-                  return <Tasks key={key} locale={locale} theme={theme} />
+                  return <Tasks key={key} locale={locale} theme={theme} />;
                 case 'contactLinks':
-                  return <ContactLinks key={key} locale={locale} />
+                  return <ContactLinks key={key} locale={locale} />;
                 case 'contactForm':
-                  return <ContactForm key={key} locale={locale} />
+                  return <ContactForm key={key} locale={locale} />;
                 case 'highlightedTechnologies':
                 case 'otherTechnologies': {
-                  const previous = blocks[index - 1]
+                  const previous = blocks[index - 1];
                   const title =
-                    previous?.type === 'text' ? (previous.content ?? undefined) : undefined
+                    previous?.type === 'text' ? (previous.content ?? undefined) : undefined;
                   return (
                     <Technologies
                       key={key}
@@ -47,25 +47,25 @@ export function PageContent({
                       other={block.content === 'otherTechnologies'}
                       title={title}
                     />
-                  )
+                  );
                 }
                 default:
-                  return null
+                  return null;
               }
             }
             if (block.type === 'text') {
-              const next = blocks[index + 1]
+              const next = blocks[index + 1];
               if (
                 next?.type === 'section' &&
                 (next.content === 'highlightedTechnologies' || next.content === 'otherTechnologies')
               )
-                return null
-              return <p key={key}>{block.content}</p>
+                return null;
+              return <p key={key}>{block.content}</p>;
             }
-            return null
+            return null;
           })}
         </div>
       </Container>
     </article>
-  )
+  );
 }
