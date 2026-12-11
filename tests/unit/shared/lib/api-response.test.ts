@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError, expectStatus, readQuery } from './api-response';
+import { ApiError, expectStatus, readQuery } from '../../../../src/shared/lib/api-response';
 
 describe('public API responses', () => {
   it('accepts 204 without a response body', () => {
@@ -23,4 +23,18 @@ describe('public API responses', () => {
     await expect(readQuery(request).queryFn({ signal })).rejects.toMatchObject({ status: 404 });
     expect(request).toHaveBeenCalledWith({ signal, headers: { Accept: 'application/json' } });
   });
+});
+
+it('validates selected data and prefers the API error detail, then title, then HTTP status', async () => {
+  const headers = new Headers();
+  const response = { status: 200 as const, data: { title: 'Home' }, headers };
+  const query = readQuery(async () => response);
+  const { signal } = new AbortController();
+  expect(query.select(response)).toBe(response);
+  await expect(query.queryFn({ signal })).resolves.toBe(response);
+  expect(
+    new ApiError({ status: 500, data: { detail: 'Details', title: 'Title' }, headers }).message,
+  ).toBe('Details');
+  expect(new ApiError({ status: 500, data: { title: 'Title' }, headers }).message).toBe('Title');
+  expect(new ApiError({ status: 500, data: undefined, headers }).message).toBe('HTTP 500');
 });

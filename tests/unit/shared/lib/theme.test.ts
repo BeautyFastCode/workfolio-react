@@ -1,16 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { contactSlug, isLocale, pagePath } from './locale';
-import { imageForTheme, localImageUrl } from './theme';
+import { imageForTheme, localImageUrl } from '../../../../src/shared/lib/theme';
 
 afterEach(() => vi.unstubAllEnvs());
-
-it('builds localized home and content URLs', () => {
-  expect(isLocale('fr')).toBe(false);
-  expect(isLocale('pl')).toBe(true);
-  expect(pagePath('pl')).toBe('/pl');
-  expect(pagePath('pl', contactSlug.pl)).toBe('/pl/kontakt');
-  expect(pagePath('en', 'with a space')).toBe('/en/with%20a%20space');
-});
 
 it('chooses the requested image variant and falls back to the available one', () => {
   expect(imageForTheme('light', '/dark.webp', '/light.webp')).toBe('/light.webp');
@@ -33,4 +24,14 @@ it('routes only uploads from the configured backend through the development prox
 
   vi.stubEnv('DEV', false);
   expect(localImageUrl(image)).toBe(image);
+});
+
+it('keeps relative URLs and URLs without a configured proxy unchanged', () => {
+  vi.stubEnv('DEV', true);
+  vi.stubEnv('VITE_BACKEND_URL', '');
+  expect(localImageUrl('https://workfolio.test/uploads/images/example.webp')).toBe(
+    'https://workfolio.test/uploads/images/example.webp',
+  );
+  vi.stubEnv('VITE_BACKEND_URL', 'https://workfolio.test');
+  expect(localImageUrl('/uploads/images/example.webp')).toBe('/uploads/images/example.webp');
 });

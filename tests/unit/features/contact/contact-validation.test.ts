@@ -1,5 +1,8 @@
 import { expect, it } from 'vitest';
-import { normalizeContact, validateContactField } from './contact-validation';
+import {
+  normalizeContact,
+  validateContactField,
+} from '../../../../src/features/contact/contact-validation';
 
 it('uses trimmed, Unicode-aware field lengths and checks email', () => {
   expect(validateContactField('fullName', '   ')).toBe('required');
@@ -24,4 +27,11 @@ it('trims all fields before submitting', () => {
     subject: 'Test subject',
     message: 'This is a test message.',
   });
+});
+
+it('accepts a trimmed valid email and counts supplementary characters once', () => {
+  expect(validateContactField('email', ' sender@example.org ')).toBeUndefined();
+  expect(validateContactField('fullName', '🐈🐈')).toBeUndefined();
+  expect(validateContactField('message', '🐈'.repeat(5000))).toBeUndefined();
+  expect(validateContactField('message', '🐈'.repeat(5001))).toBe('long');
 });
