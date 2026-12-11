@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
+    devtools: { apply: 'serve' },
     test: {
       include: ['tests/unit/**/*.test.{ts,tsx}'],
       coverage: {
