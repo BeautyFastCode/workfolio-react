@@ -1,37 +1,43 @@
 import { expect, it } from 'vitest';
-import {
-  normalizeContact,
-  validateContactField,
-} from '../../../../src/features/contact/contact-validation';
+import { createContactSchema } from '../../../../src/features/contact/contact-validation';
+import type { ContactField } from '../../../../src/features/contact/contact-validation';
+
+const schema = createContactSchema((issue) => issue);
+const validContact = {
+  fullName: 'Test Sender',
+  email: 'sender@example.org',
+  subject: 'Test subject',
+  message: 'This is a test message.',
+};
+
+function fieldIssue(field: ContactField, input: string) {
+  const result = schema.safeParse({ ...validContact, [field]: input });
+  return result.error?.issues[0]?.message;
+}
 
 it('uses trimmed, Unicode-aware field lengths and checks email', () => {
-  expect(validateContactField('fullName', '   ')).toBe('required');
-  expect(validateContactField('fullName', ' 🐈 ')).toBe('short');
-  expect(validateContactField('subject', 'ż'.repeat(200))).toBeUndefined();
-  expect(validateContactField('subject', 'a'.repeat(201))).toBe('long');
-  expect(validateContactField('email', 'name@')).toBe('email');
-  expect(validateContactField('message', 'a'.repeat(9))).toBe('short');
+  expect(fieldIssue('fullName', '   ')).toBe('required');
+  expect(fieldIssue('fullName', ' 🐈 ')).toBe('short');
+  expect(fieldIssue('subject', 'ż'.repeat(200))).toBeUndefined();
+  expect(fieldIssue('subject', 'a'.repeat(201))).toBe('long');
+  expect(fieldIssue('email', 'name@')).toBe('email');
+  expect(fieldIssue('message', 'a'.repeat(9))).toBe('short');
 });
 
 it('trims all fields before submitting', () => {
   expect(
-    normalizeContact({
+    schema.parse({
       fullName: ' Test Sender ',
       email: ' sender@example.org ',
       subject: ' Test subject ',
       message: ' This is a test message. ',
     }),
-  ).toEqual({
-    fullName: 'Test Sender',
-    email: 'sender@example.org',
-    subject: 'Test subject',
-    message: 'This is a test message.',
-  });
+  ).toEqual(validContact);
 });
 
 it('accepts a trimmed valid email and counts supplementary characters once', () => {
-  expect(validateContactField('email', ' sender@example.org ')).toBeUndefined();
-  expect(validateContactField('fullName', '🐈🐈')).toBeUndefined();
-  expect(validateContactField('message', '🐈'.repeat(5000))).toBeUndefined();
-  expect(validateContactField('message', '🐈'.repeat(5001))).toBe('long');
+  expect(fieldIssue('email', ' sender@example.org ')).toBeUndefined();
+  expect(fieldIssue('fullName', '🐈🐈')).toBeUndefined();
+  expect(fieldIssue('message', '🐈'.repeat(5000))).toBeUndefined();
+  expect(fieldIssue('message', '🐈'.repeat(5001))).toBe('long');
 });

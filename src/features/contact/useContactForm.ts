@@ -1,3 +1,4 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef, useState } from 'react';
 import type { SubmitEventHandler } from 'react';
 import { useForm } from 'react-hook-form';
@@ -5,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { submitContactMessage, useSubmitContactMessage } from '../../api/generated';
 import { ApiError, expectStatus } from '../../shared/lib/api-response';
 import type { Locale } from '../../shared/lib/locale';
-import { contactFields, normalizeContact, validateContactField } from './contact-validation';
-import type { ContactField } from './contact-validation';
+import { contactFields, createContactSchema } from './contact-validation';
+import type { ContactField, ContactFormValues } from './contact-validation';
 
 export function useContactForm(locale: Locale) {
   const { t } = useTranslation('translation', { lng: locale });
@@ -20,8 +21,9 @@ export function useContactForm(locale: Locale) {
     setFocus,
     clearErrors,
     formState: { errors, isSubmitting },
-  } = useForm<Record<ContactField, string>>({
+  } = useForm({
     defaultValues: { fullName: '', email: '', subject: '', message: '' },
+    resolver: zodResolver(createContactSchema((issue) => t(`contact.validation.${issue}`))),
   });
   const mutation = useSubmitContactMessage<Error>({
     mutation: {
@@ -42,13 +44,13 @@ export function useContactForm(locale: Locale) {
     return () => window.clearTimeout(timeout);
   }, [retryDelay]);
 
-  const send = async (values: Record<ContactField, string>) => {
+  const send = async (values: ContactFormValues) => {
     if (sending.current || retryDelay) return;
     sending.current = true;
     setMessage('');
     clearErrors();
     try {
-      await mutation.mutateAsync({ locale, data: normalizeContact(values) });
+      await mutation.mutateAsync({ locale, data: values });
     } catch (error) {
       if (error instanceof ApiError && error.status === 422) {
         let firstField: ContactField | undefined;
@@ -82,13 +84,7 @@ export function useContactForm(locale: Locale) {
 
   return {
     onSubmit,
-    registerField: (field: ContactField) =>
-      register(field, {
-        validate: (value) => {
-          const issue = validateContactField(field, value);
-          return issue ? t(`contact.validation.${issue}`) : true;
-        },
-      }),
+    registerField: register,
     errors,
     message,
     isSubmitting,
