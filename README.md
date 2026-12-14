@@ -18,5 +18,3 @@ Teksty interfejsu PL i EN są w `src/shared/i18n/pl.json` i `src/shared/i18n/en.
 - `npm run test:coverage` pokazuje pokrycie instrukcji, gałęzi, funkcji i linii w kodzie aplikacji. Raport pomija generowane `src/api/` i wymaga 100% w każdej kategorii.
 - `npm run test:e2e` uruchamia Playwright w zainstalowanym Google Chrome, na desktopie i telefonie. Testy podstawiają odpowiedzi API, więc mogą działać bez backendu. Ustaw `PLAYWRIGHT_BASE_URL`, aby użyć działającego już serwera Vite.
 - `npm run lint`, `npm run format:check` i `npm run build` sprawdzają kod.
-
-[Plan odtworzenia frontu](docs/plans/odtworzenie-frontu-workfolio.md)
